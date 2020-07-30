@@ -1,6 +1,8 @@
-<p align="center">
-    <img src="https://vittorioromeo.info/Misc/Linked/githubohlogo.png">
-</p>
+<a href="https://openhexagon.org" target="_blank">
+    <p align="center">
+        <img src="https://vittorioromeo.info/Misc/Linked/githubohlogo.png">
+    </p>
+</a>
 
 # Welcome to the Open Hexagon wiki!
 
@@ -8,3 +10,4 @@
 
 ## Setup
 * [Building Instructions](Building-Instructions)
+* [Workshop Tutorial](Workshop-Tutorial)
