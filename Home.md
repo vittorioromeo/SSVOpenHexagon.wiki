@@ -4,7 +4,7 @@
     </p>
 </a>
 
-# Welcome to the Open Hexagon wiki!
+# Welcome to the Open Hexagon Wiki!
 
 **Open Hexagon is a fast-paced and adrenaline-inducing paced arcade experience by [Vittorio Romeo](https://vittorioromeo.info). Designed for moddability and custom level creation.** Now available on [Steam](https://store.steampowered.com/app/1358090/)!
 
