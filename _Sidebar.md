@@ -3,4 +3,5 @@
 * [Home](Home)
 ### Setup
 * [Building Instructions](Building-Instructions)
-* [Workshop Tutorial](Workshop-Tutorial)
+* [Workshop 101](Workshop-101)
+* [Lua Reference](Lua-Reference)
