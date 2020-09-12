@@ -54,7 +54,7 @@ Start by taking a look at `pack.json` - there are multiple fields to change. Not
 
 After that, you should explore the other folders and see how things work. The `.json` and `.lua` files are commented, so you should have enough context to figure out how things are linked together and what role they play.
 
-The level logic is stored in `Scripts/Levels/examplelevel.lua`. Please refer to the [Lua Reference](#lua-reference) to figure out what the used functions do, and to discover new functions to play around with. You will notice a bunch of `u_execScript` calls at the top of the Lua file - these are other scripts that the level script depends on. Dependencies should always be provided as part of your pack folder<a href="#note2" id="note2ref"><sup>2</sup></a>.
+The level logic is stored in `Scripts/Levels/examplelevel.lua`. Please refer to the [Lua Reference](https://github.com/SuperV1234/SSVOpenHexagon/wiki/Lua-Reference) to figure out what the used functions do, and to discover new functions to play around with. You will notice a bunch of `u_execScript` calls at the top of the Lua file - these are other scripts that the level script depends on. Dependencies should always be provided as part of your pack folder<a href="#note2" id="note2ref"><sup>2</sup></a>.
 
 Now it's up to you! Explore the dependencies, experiment with the code, add your own music<a href="#note3" id="note3ref"><sup>3</sup></a>, and - when you're satisfied - share your pack on the workshop and ask for feedback from other players, in order to perfect it. Keep in mind that you can join our official Discord before or during level development to ask for help and share your ideas - see [Where to get Help](#where-to-get-help) for more information.
 
