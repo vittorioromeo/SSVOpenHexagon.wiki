@@ -44,11 +44,17 @@
 
 ## Building on Linux
 
+### Arch User Repository
+
+Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git](https://aur.archlinux.org/packages/open-hexagon-git/).
+
+### Building it yourself
+
 (Tested on Linux Mint 20, Manjaro 20.0.3 and Ubuntu 20.04 LTS)
 
 0. Install dependencies
 
-    ### Debian-based
+    #### Debian-based
     ```bash
     sudo apt-get install git make cmake gcc g++
     ```
@@ -62,7 +68,7 @@
 
     **Tip:** If your distribution is not able to find ``libopengl-dev``, you can install two packages: ``libglm-dev`` and ``libglew-dev``. Install both of these and it should substitute for OpenGL.
 
-    ### Arch-based
+    #### Arch-based
     ```bash
     sudo pacman -S git make cmake gcc sfml
     ```
