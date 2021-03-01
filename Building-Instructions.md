@@ -102,3 +102,32 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
     ```
 
     *(or clone [SSVOpenHexagonAssets](https://github.com/SuperV1234/SSVOpenHexagonAssets))*
+
+## Backup build instructions 
+
+In case the build script fails (or you are planning on modifying the source code), here are some backup instructions you can follow to accomplish the same results.
+
+1. Navigate to the ``build`` folder in your ``SSVOpenHexagon`` directory.
+2. Have CMake write the Makefiles by typing in the command ``cmake ..``
+
+    a. Windows users, add in the flag ``-G"MinGW Makefiles"``
+3. Run the Makefiles by executing ``make``.
+
+    a. If you're confident that your computer can handle a workload, feel free to add the flag ``-jN``, with N being an integer of CPU threads you want to dedicate to compiling.
+
+    b. Start here if you ever make changes to an existing C++ file. If you make or delete a new C++ file, start from step 2.
+### Windows Users
+4. Copy the compiled files to the ``_RELEASE`` folder with this series of bash commands. If you are using **cmd**, replace ``cp`` with ``copy`` and restructure the directories accordingly (or just use PowerShell).
+```
+cp ./_deps/sfml-build/lib/sfml-audio-2.dll ../_RELEASE
+cp ./_deps/sfml-build/lib/sfml-graphics-2.dll ../_RELEASE
+cp ./_deps/sfml-build/lib/sfml-network-2.dll ../_RELEASE
+cp ./_deps/sfml-build/lib/sfml-system-2.dll ../_RELEASE
+cp ./_deps/sfml-build/lib/sfml-window-2.dll ../_RELEASE
+cp ./_deps/sfml-src/extlibs/bin/x64/openal32.dll ../_RELEASE
+cp ./_deps/zlib-build/libzlib1.dll ../_RELEASE
+cp ./OHWorkshopUploader.exe ../_RELEASE
+cp ./SSVOpenHexagon.exe ../_RELEASE
+```
+### Linux Users
+4. Copy the compiled files with ``sudo make install``
