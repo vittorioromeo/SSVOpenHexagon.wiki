@@ -37,31 +37,31 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onDeath()`**: A core function that is called when the player dies. This function does not count invincibility deaths, and they must be actual deaths for this function to be called.
 
 <!-- START GENERATED DOCS HERE -->
-<!-- Generated from Open Hexagon v2.01. -->
-<!-- TODO: Add callbacks. -->
+<!-- Generated from Open Hexagon v2.03. -->
+
 ## Utility Functions (u_)
 
 Below are the utility functions, which can be identified with the "u_" prefix. These are overall functions that either help utilize the game engine, be incredibly beneficial to pack developers, or help simplify complex calculations.
 
-* **`size_t u_getAttemptRandomSeed()`**: Obtain the current random seed, automatically generated at the beginning of the level. `math.randomseed` is automatically initialized with the result of this function at the beginning of a level.
+* **`float u_rndReal()`**: Return a random real number in the [0; 1] range.
+
+* **`float u_rndIntUpper(int upper)`**: Return a random integer number in the [1; `upper`] range.
+
+* **`float u_rndInt(int lower, int upper)`**: Return a random integer number in the [`lower`; `upper`] range.
+
+* **`float u_rndSwitch(int mode, int lower, int upper)`**: Internal replacement for `math.random`. Calls `u_rndReal()` with `mode == 0`, `u_rndUpper(upper)` with `mode == 1`, and `u_rndInt(lower, upper)` with `mode == 2`.
+
+* **`unsigned long long u_getAttemptRandomSeed()`**: Obtain the current random seed, automatically generated at the beginning of the level. `math.randomseed` is automatically initialized with the result of this function at the beginning of a level.
+
+* **`void u_setFlashEffect(float value)`**: Flash the screen with `value` intensity (from 0 to 255).
 
 * **`void u_log(string message)`**: Print out `message` to the console.
 
 * **`void u_execScript(string scriptFilename)`**: Execute the script located at `<pack>/Scripts/scriptFilename`.
 
-* **`void u_playSound(string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`.
-
-* **`void u_setMusic(string musicId)`**: Stop the current music and play the music with id `musicId`. The id is defined in the music `.json` file, under `"id"`.
-
-* **`void u_setMusicSegment(string musicId, int segment)`**: Stop the current music and play the music with id `musicId`, starting at segment `segment`. Segments are defined in the music `.json` file, under `"segments"`.
-
-* **`void u_setMusicSeconds(string musicId, float time)`**: Stop the current music and play the music with id `musicId`, starting at time `time` (in seconds).
-
 * **`bool u_isKeyPressed(int keyCode)`**: Return `true` if the keyboard key with code `keyCode` is being pressed, `false` otherwise. The key code must match the definition of the SFML `sf::Keyboard::Key` enumeration.
 
 * **`void u_haltTime(double duration)`**: Pause the game timer for `duration` seconds.
-
-* **`void u_timelineWait(double duration)`**: *Add to the main timeline*: wait for `duration` frames (assuming 60 FPS framerate).
 
 * **`void u_clearWalls()`**: Remove all existing walls.
 
@@ -75,10 +75,6 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`void u_forceIncrement()`**: Immediately force a difficulty increment, regardless of the chosen automatic increment parameters.
 
-* **`void u_kill()`**: *Add to the main timeline*: kill the player.
-
-* **`void u_eventKill()`**: *Add to the event timeline*: kill the player.
-
 * **`float u_getDifficultyMult()`**: Return the current difficulty multiplier.
 
 * **`float u_getSpeedMultDM()`**: Return the current speed multiplier, adjusted for the chosen difficulty multiplier.
@@ -87,23 +83,59 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`void u_swapPlayer(bool playSound)`**: Force-swaps (180 degrees) the player when invoked. If `playSound` is `true`, the swap sound will be played.
 
+* **`int u_getVersionMajor()`**: Returns the major of the current version of the game
 
-## Message Functions (m_)
+* **`int u_getVersionMinor()`**: Returns the minor of the current version of the game
 
-Below are the message functions, which can be identified with the "m_" prefix. These functions are capable of displaying custom messages on the screen which can help pack developers communicate additional info or anything else useful (e.g Song Lyrics) to the players. For keeping track of statistics, please look at `l_addTracked`.
+* **`int u_getVersionMicro()`**: Returns the micro of the current version of the game
 
-* **`void m_messageAdd(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level.
+* **`string u_getVersionString()`**: Returns the string representing the current version of the game
 
-* **`void m_messageAddImportant(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level.
+* **`void u_kill()`**: *Add to the main timeline*: kill the player. **This function is deprecated and will be removed in a future version. Please use t_kill instead!**
 
-* **`void m_messageAddImportantSilent(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound.
+* **`void u_eventKill()`**: *Add to the event timeline*: kill the player. **This function is deprecated and will be removed in a future version. Please use e_kill instead!**
 
-* **`void m_clearMessages()`**: Remove all previously scheduled messages.
+* **`void u_playSound(string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`. **This function is deprecated and will be removed in a future version. Please use a_playSound instead!**
+
+* **`void u_playPackSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and plays the specified file `fileName`. **This function is deprecated and will be removed in a future version. Please use a_playPackSound instead!**
+
+
+## Audio Functions (a_)
+
+Below are the audio functions, which can be identified with the "a_" prefix. This library is capable of controlling everything audio with the game, including the level music and sounds. Set the music, play a specific sound, all of this is in the domain of this prefix.
+
+* **`void a_setMusic(string musicId)`**: Stop the current music and play the music with id `musicId`. The id is defined in the music `.json` file, under `"id"`.
+
+* **`void a_setMusicSegment(string musicId, int segment)`**: Stop the current music and play the music with id `musicId`, starting at segment `segment`. Segments are defined in the music `.json` file, under `"segments"`.
+
+* **`void a_setMusicSeconds(string musicId, float time)`**: Stop the current music and play the music with id `musicId`, starting at time `time` (in seconds).
+
+* **`void a_playSound(string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`.
+
+* **`void a_playPackSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and plays the specified file `fileName`.
+
+* **`void a_syncMusicToDM(bool value)`**: This function, when called, overrides the user's preference of adjusting the music's pitch to the difficulty multiplier. Useful for levels that rely on the music to time events.
+
+* **`void a_setMusicPitch(float pitch)`**: Manually adjusts the pitch of the music by multiplying it by `pitch`. The amount the pitch shifts may change on DM multiplication and user's preference of the music pitch. **Negative values will not work!**
+
+* **`void a_overrideBeepSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new beep sound. This only applies to the particular level where this function is called.
+
+* **`void a_overrideIncrementSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new increment sound. This only applies to the particular level where this function is called.
+
+* **`void a_overrideSwapSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new swap sound. This only applies to the particular level where this function is called.
+
+* **`void a_overrideDeathSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new death sound. This only applies to the particular level where this function is called.
 
 
 ## Main Timeline Functions (t_)
 
 Below are the main timeline functions, which can be identified with the "t_" prefix. These are functions that have effects on the main timeline itself, but they mainly consist of waiting functions. Using these functions helps time out your patterns and space them in the first place.
+
+* **`void t_eval(string code)`**: *Add to the main timeline*: evaluate the Lua code specified in `code`.
+
+* **`void t_clear()`**: Clear the main timeline.
+
+* **`void t_kill()`**: *Add to the main timeline*: kill the player.
 
 * **`void t_wait(double duration)`**: *Add to the main timeline*: wait for `duration` frames (under the assumption of a 60 FPS frame rate).
 
@@ -114,17 +146,39 @@ Below are the main timeline functions, which can be identified with the "t_" pre
 
 ## Event Timeline Functions (e_)
 
-Below are the event timeline functions, which can be identified with the "e_" prefix. These are functions that are similar to the Main Timeline functions, but they instead are for the event timeline as opposed to the main timeline. Use these functions to help set up basic events for the game. More advanced events must be done with pure Lua.
+Below are the event timeline functions, which can be identified with the "e_" prefix. These are functions that are similar to the Main Timeline functions, but they instead are for the event timeline as opposed to the main timeline. Use these functions to help set up basic events for the game, such as handling messages. Use ``e_eval`` to do more advanced events.
 
-* **`void e_eventStopTime(double duration)`**: *Add to the event timeline*: pause the game timer for `duration` frames (under the assumption of a 60 FPS frame rate).
+* **`void e_eval(string code)`**: *Add to the event timeline*: evaluate the Lua code specified in `code`. (This is the closest you'll get to 1.92 events)
 
-* **`void e_eventStopTimeS(double duration)`**: *Add to the event timeline*: pause the game timer for `duration` seconds.
+* **`void e_kill()`**: *Add to the event timeline*: kill the player.
 
-* **`void e_eventWait(double duration)`**: *Add to the event timeline*: wait for `duration` frames (under the assumption of a 60 FPS frame rate).
+* **`void e_stopTime(double duration)`**: *Add to the event timeline*: pause the game timer for `duration` frames (under the assumption of a 60 FPS frame rate).
 
-* **`void e_eventWaitS(double duration)`**: *Add to the event timeline*: wait for `duration` seconds.
+* **`void e_stopTimeS(double duration)`**: *Add to the event timeline*: pause the game timer for `duration` seconds.
 
-* **`void e_eventWaitUntilS(double duration)`**: *Add to the event timeline*: wait until the timer reaches `duration` seconds.
+* **`void e_wait(double duration)`**: *Add to the event timeline*: wait for `duration` frames (under the assumption of a 60 FPS frame rate).
+
+* **`void e_waitS(double duration)`**: *Add to the event timeline*: wait for `duration` seconds.
+
+* **`void e_waitUntilS(double duration)`**: *Add to the event timeline*: wait until the timer reaches `duration` seconds.
+
+* **`void e_messageAdd(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level.
+
+* **`void e_messageAddImportant(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level.
+
+* **`void e_messageAddImportantSilent(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound.
+
+* **`void e_clearMessages()`**: Remove all previously scheduled messages.
+
+* **`void e_eventStopTime(double duration)`**: *Add to the event timeline*: pause the game timer for `duration` frames (under the assumption of a 60 FPS frame rate). **This function is deprecated and will be removed in a future version. Please use e_stopTime instead!**
+
+* **`void e_eventStopTimeS(double duration)`**: *Add to the event timeline*: pause the game timer for `duration` seconds. **This function is deprecated and will be removed in a future version. Please use e_stopTimeS instead!**
+
+* **`void e_eventWait(double duration)`**: *Add to the event timeline*: wait for `duration` frames (under the assumption of a 60 FPS frame rate). **This function is deprecated and will be removed in a future version. Please use e_wait instead!**
+
+* **`void e_eventWaitS(double duration)`**: *Add to the event timeline*: wait for `duration` seconds. **This function is deprecated and will be removed in a future version. Please use e_waitS instead!**
+
+* **`void e_eventWaitUntilS(double duration)`**: *Add to the event timeline*: wait until the timer reaches `duration` seconds. **This function is deprecated and will be removed in a future version. Please use e_waitUntilS instead!**
 
 
 ## Level Functions (l_)
@@ -135,7 +189,11 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setSpeedMult(float value)`**: Sets the speed multiplier of the level to `value`. Changes do not apply to all walls immediately, and changes apply as soon as the next wall is created.
 
-* **`float l_getSpeedInc()`**: Gets the speed increment of the level. This is applied every level increment to the speed multiplier. Incrementation is additive.
+* **`float l_getPlayerSpeedMult()`**: Gets the speed multiplier of the player.
+
+* **`void l_setPlayerSpeedMult(float value)`**: Sets the speed multiplier of the player.
+
+* **`float l_getSpeedInc()`**: Gets the speed increment of the level. This is applied every level increment to the speed multiplier. Increments are additive.
 
 * **`void l_setSpeedInc(float value)`**: Sets the speed increment of the level to `value`.
 
@@ -145,7 +203,9 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`float l_getRotationSpeed()`**: Gets the rotation speed of the level. Is incremented by ``RotationSpeedInc`` every increment and caps at ``RotationSpeedMax``.
 
-* **`float l_getRotationSpeedInc()`**: Gets the rotation speed increment of the level. This is applied every level increment to the rotation speed. Incrementation is additive.
+* **`void l_setRotationSpeed(float value)`**: Sets the rotation speed of the level to `value`. Changes apply immediately.
+
+* **`float l_getRotationSpeedInc()`**: Gets the rotation speed increment of the level. This is applied every level increment to the rotation speed. Increments are additive.
 
 * **`void l_setRotationSpeedInc(float value)`**: Sets the rotation speed increment of the level to `value`. Is effective on the next level increment.
 
@@ -157,7 +217,7 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setDelayMult(float value)`**: Sets the delay multiplier of the level to `value`. Changes do not apply to patterns immediately, and changes apply as soon as the next pattern is spawned.
 
-* **`float l_getDelayInc()`**: Gets the delay increment of the level. This is applied every level increment to the delay multiplier. Incrementation is additive.
+* **`float l_getDelayInc()`**: Gets the delay increment of the level. This is applied every level increment to the delay multiplier. Increments are additive.
 
 * **`void l_setDelayInc(float value)`**: Sets the delay increment of the level to `value`.
 
@@ -187,11 +247,11 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`float l_getPulseSpeed()`**: Gets the speed the pulse goes from ``PulseMin`` to ``PulseMax``. Can also be used to help sync a level up with it's music.
 
-* **`void l_setPulseSpeed(float value)`**: Gets the speed the pulse goes from ``PulseMin`` to ``PulseMax`` by `value`. Can also be used to help sync a level up with it's music.
+* **`void l_setPulseSpeed(float value)`**: Sets the speed the pulse goes from ``PulseMin`` to ``PulseMax`` by `value`. Can also be used to help sync a level up with it's music.
 
 * **`float l_getPulseSpeedR()`**: Gets the speed the pulse goes from ``PulseMax`` to ``PulseMin``.
 
-* **`void l_setPulseSpeedR(float value)`**: Gets the speed the pulse goes from ``PulseMax`` to ``PulseMin`` by `value`. Can also be used to help sync a level up with it's music.
+* **`void l_setPulseSpeedR(float value)`**: Sets the speed the pulse goes from ``PulseMax`` to ``PulseMin`` by `value`. Can also be used to help sync a level up with it's music.
 
 * **`float l_getPulseDelayMax()`**: Gets the delay the level has to wait before it begins another pulse cycle.
 
@@ -199,9 +259,15 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`float l_getPulseDelayHalfMax()`**: Gets the delay the level has to wait before it begins pulsing from ``PulseMax`` to ``PulseMin``.
 
-* **`void l_setPulseDelayHalfMax(float value)`**: Gets the delay the level has to wait before it begins pulsing from ``PulseMax`` to ``PulseMin`` with `value`.
+* **`void l_setPulseDelayHalfMax(float value)`**: Sets the delay the level has to wait before it begins pulsing from ``PulseMax`` to ``PulseMin`` with `value`.
+
+* **`float l_getSwapCooldownMult()`**: Gets the multiplier that controls the cooldown for the player's 180 degrees swap mechanic.
+
+* **`void l_setSwapCooldownMult(float value)`**: Sets the multiplier that controls the cooldown for the player's 180 degrees swap mechanic to `value`.
 
 * **`float l_getBeatPulseMax()`**: Gets the maximum beatpulse size of the polygon in a level. This is the highest value that the polygon will "pulse" in size. Useful for syncing the level to the music.
+
+* **`void l_setBeatPulseMax(float value)`**: Sets the maximum beatpulse size of the polygon in a level to `value`. Not to be confused with using this property to resize the polygon, which you should be using ``RadiusMin``.
 
 * **`float l_getBeatPulseDelayMax()`**: Gets the delay for how fast the beatpulse pulses in frames (assuming 60 FPS logic). This paired with ``BeatPulseMax`` will be useful to help sync a level with the music that it's playing.
 
@@ -235,13 +301,17 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setWallAngleRight(float value)`**: Sets the X axis offset of the top right vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
+* **`float l_getWallSpawnDistance()`**: Gets the distance at which standard walls spawn.
+
+* **`void l_setWallSpawnDistance(float value)`**: Sets how far away the walls can spawn from the center. Higher values make walls spawn farther away, and will increase the player's wait for incoming walls.
+
 * **`bool l_get3dRequired()`**: Gets whether 3D must be enabled in order to have a valid score in this level. By default, this value is ``false``.
 
 * **`void l_set3dRequired(bool value)`**: Sets whether 3D must be enabled to `value` to have a valid score. Only set this to ``true`` if your level relies on 3D effects to work as intended.
 
-* **`int l_getCameraShake()`**: Gets the intensity of the camera shaking in a level.
+* **`float l_getCameraShake()`**: Gets the intensity of the camera shaking in a level.
 
-* **`void l_setCameraShake(int value)`**: Sets the intensity of the camera shaking in a level to `value`. This remains permanent until you either set this to 0 or the player dies.
+* **`void l_setCameraShake(float value)`**: Sets the intensity of the camera shaking in a level to `value`. This remains permanent until you either set this to 0 or the player dies.
 
 * **`unsigned int l_getSides()`**: Gets the current number of sides on the polygon in a level.
 
@@ -271,26 +341,32 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setDarkenUnevenBackgroundChunk(bool value)`**: Sets the darkened panel to `value`.
 
-* **`size_t l_getCurrentIncrements()`**: Gets the current amount of times the level has incremented. Very useful for keeping track of levels.
+* **`unsigned long long l_getCurrentIncrements()`**: Gets the current amount of times the level has incremented. Very useful for keeping track of levels.
 
-* **`void l_setCurrentIncrements(size_t value)`**: Sets the current amount of times the level has incremented to `value`. This function is utterly pointless to use unless you are tracking this variable.
+* **`void l_setCurrentIncrements(unsigned long long value)`**: Sets the current amount of times the level has incremented to `value`. This function is utterly pointless to use unless you are tracking this variable.
 
 * **`void l_enableRndSideChanges(bool enabled)`**: Toggles random side changes to `enabled`, (not) allowing sides to change between ``SidesMin`` and ``SidesMax`` inclusively every level increment.
 
-* **`void l_addTracked(string variable, string name)`**: Add the variable `variable` to the list of tracked variables, with name `name`. Tracked variables are displayed in game, below the game timer.
+* **`void l_overrideScore(string variable)`**: Overrides the default scoring method and determines score based off the value of `variable`. This allows for custom scoring in levels. *Avoid using strings, otherwise scores won't sort properly. NOTE: Your variable must be global for this to work.*
 
-* **`void l_setRotation(float angle)`**: Set the background camera rotation to `angle` radians.
+* **`void l_addTracked(string variable, string name)`**: Add the variable `variable` to the list of tracked variables, with name `name`. Tracked variables are displayed in game, below the game timer. *NOTE: Your variable must be global for this to work.*
 
-* **`float l_getRotation()`**: Return the background camera rotation, in radians.
+* **`void l_clearTracked()`**: Clears all tracked variables.
+
+* **`void l_setRotation(float angle)`**: Set the background camera rotation to `angle` degrees.
+
+* **`float l_getRotation()`**: Return the background camera rotation, in degrees.
 
 * **`double l_getLevelTime()`**: Get the current game timer value, in seconds.
 
 * **`bool l_getOfficial()`**: Return `true` if "official mode" is enabled, `false` otherwise.
 
+* **`void l_resetTime()`**: Resets the lever time to zero, also resets increment time and pause time.
+
 
 ## Style Functions (s_)
 
-Below are the style functions, which can be identified with the "s_" prefix. These are functions that have a role in altering the attributes of the current style that is on the level. Style attributes, unlike level attributes, do not get initialized in Lua and rather are pre-made in a JSON file (but this is subject to change).
+Below are the style functions, which can be identified with the "s_" prefix. These are functions that have a role in altering the attributes of the current style that is on the level. Style attributes, unlike level attributes, do not get initialized in Lua and rather are premade in a JSON file (but this is subject to change).
 
 * **`float s_getHueMin()`**: Gets the minimum value for the hue range of a level style. The hue attribute is an important attribute that is dedicated specifically to all colors that have the ``dynamic`` property enabled.
 
@@ -420,7 +496,19 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 
 * **`void cw_setVertexColor(int cwHandle, int vertexIndex, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertex with index `vertexIndex` to `{r, g, b, a}`.
 
-* **`tuple<float, float> cw_getVertexPos(int cwHandle, int vertexIndex)`**: Given the custom wall represented by `cwHandle`, set the position of its vertex with index `vertexIndex` to `{x, y}`.
+* **`void cw_setCollision(int cwHandle, bool collision)`**: Given the custom wall represented by `cwHandle`, set the collision of the custom wall to `collision`. If false, the player cannot die from this wall and can move through the wall. By default, all custom walls can collide with the player.
+
+* **`void cw_setDeadly(int cwHandle, bool deadly)`**: Given the custom wall represented by `cwHandle`, set wherever it instantly kills player on touch. This is highly recommended for custom walls that are either very small or very thin and should definitively kill the player.
+
+* **`void cw_setKillingSide(int cwHandle, unsigned int side)`**: Given the custom wall represented by `cwHandle`, set which one of its sides should beyond any doubt cause the death of the player. Acceptable values are 0 to 3. In a standard wall, side 0 is the side closer to the center. This parameter is useless if the custom wall is deadly.
+
+* **`bool cw_getCollision(int cwHandle)`**: Given the custom wall represented by `cwHandle`, get whether it can collide with player or not.
+
+* **`bool cw_getDeadly(int cwHandle)`**: Given the custom wall represented by `cwHandle`, get whether it instantly kills the player on touch or not.
+
+* **`unsigned int cw_getKillingSide(int cwHandle)`**: Given the custom wall represented by `cwHandle`, get which one of its sides always causes the death of the player.
+
+* **`tuple<float, float> cw_getVertexPos(int cwHandle, int vertexIndex)`**: Given the custom wall represented by `cwHandle`, return the position of its vertex with index `vertexIndex`.
 
 * **`void cw_clear()`**: Remove all existing custom walls.
 
@@ -430,3 +518,11 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 Below are the miscellaneous functions, which can have a variable prefix or no prefix at all. These are other functions that are listed that cannot qualify for one of the above eight categories and achieve some other purpose, with some functions not meant to be used by pack developers at all.
 
 * **`void steam_unlockAchievement(string achievementId)`**: Unlock the Steam achievement with id `achievementId`.
+
+* **`void m_messageAdd(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level. **This function is deprecated and will be removed in a future version. Please use e_messageAdd instead!**
+
+* **`void m_messageAddImportant(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level. **This function is deprecated and will be removed in a future version. Please use e_messageAddImportant instead!**
+
+* **`void m_messageAddImportantSilent(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound. **This function is deprecated and will be removed in a future version. Please use e_messageAddImportantSilent instead!**
+
+* **`void m_clearMessages()`**: Remove all previously scheduled messages. **This function is deprecated and will be removed in a future version. Please use e_clearMessages instead!**
