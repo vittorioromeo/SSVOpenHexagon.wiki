@@ -1,7 +1,7 @@
 *   [Lua Reference](#lua-reference)
     *   [Core Functions](#core-functions)
     *   [Utility Functions (u_)](#utility-functions-u_)
-    *   [Message Functions (m_)](#message-functions-m_)
+    *   [Audio Functions (a_)](#audio-functions-a_)
     *   [Main Timeline Functions (t_)](#main-timeline-functions-t_)
     *   [Event Timeline Functions (e_)](#event-timeline-functions-e_)
     *   [Level Functions (l_)](#level-functions-l_)
