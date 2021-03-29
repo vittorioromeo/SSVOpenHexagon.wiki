@@ -39,7 +39,8 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onPreDeath()`**: Similar to `onDeath`, but is also called if the player is invincible or if tutorial mode is enabled.
 
 <!-- START GENERATED DOCS HERE -->
-<!-- Generated from Open Hexagon v2.03. -->
+<!-- Generated from Open Hexagon v2.0.4 -->
+
 
 ## Utility Functions (u_)
 
@@ -55,11 +56,23 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`unsigned long long u_getAttemptRandomSeed()`**: Obtain the current random seed, automatically generated at the beginning of the level. `math.randomseed` is automatically initialized with the result of this function at the beginning of a level.
 
+* **`bool u_inMenu()`**: Returns `true` if the script is being executed in the menu, `false` otherwise.
+
+* **`int u_getVersionMajor()`**: Returns the major of the current version of the game
+
+* **`int u_getVersionMinor()`**: Returns the minor of the current version of the game
+
+* **`int u_getVersionMicro()`**: Returns the micro of the current version of the game
+
+* **`string u_getVersionString()`**: Returns the string representing the current version of the game
+
 * **`void u_setFlashEffect(float value)`**: Flash the screen with `value` intensity (from 0 to 255).
 
 * **`void u_log(string message)`**: Print out `message` to the console.
 
 * **`void u_execScript(string scriptFilename)`**: Execute the script located at `<pack>/Scripts/scriptFilename`.
+
+* **`void u_execDependencyScript(string packDisambiguator, string packName, string packAuthor, string scriptFilename)`**: Execute the script provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`, located at `<dependeePack>/Scripts/scriptFilename`.
 
 * **`bool u_isKeyPressed(int keyCode)`**: Return `true` if the keyboard key with code `keyCode` is being pressed, `false` otherwise. The key code must match the definition of the SFML `sf::Keyboard::Key` enumeration.
 
@@ -84,14 +97,6 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 * **`float u_getDelayMultDM()`**: Return the current delay multiplier, adjusted for the chosen difficulty multiplier.
 
 * **`void u_swapPlayer(bool playSound)`**: Force-swaps (180 degrees) the player when invoked. If `playSound` is `true`, the swap sound will be played.
-
-* **`int u_getVersionMajor()`**: Returns the major of the current version of the game
-
-* **`int u_getVersionMinor()`**: Returns the minor of the current version of the game
-
-* **`int u_getVersionMicro()`**: Returns the micro of the current version of the game
-
-* **`string u_getVersionString()`**: Returns the string representing the current version of the game
 
 * **`void u_kill()`**: *Add to the main timeline*: kill the player. **This function is deprecated and will be removed in a future version. Please use t_kill instead!**
 
@@ -259,9 +264,9 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setPulseDelayMax(float value)`**: Sets the delay the level has to wait before it begins another pulse cycle with `value`.
 
-* **`float l_getPulseDelayHalfMax()`**: Gets the delay the level has to wait before it begins pulsing from ``PulseMax`` to ``PulseMin``.
+* **`float l_getPulseInitialDelay()`**: Gets the initial delay the level has to wait before it begins the first pulse cycle.
 
-* **`void l_setPulseDelayHalfMax(float value)`**: Sets the delay the level has to wait before it begins pulsing from ``PulseMax`` to ``PulseMin`` with `value`.
+* **`void l_setPulseInitialDelay(float value)`**: Sets the initial delay the level has to wait before it begins the first pulse cycle with `value`.
 
 * **`float l_getSwapCooldownMult()`**: Gets the multiplier that controls the cooldown for the player's 180 degrees swap mechanic.
 
@@ -343,6 +348,14 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setDarkenUnevenBackgroundChunk(bool value)`**: Sets the darkened panel to `value`.
 
+* **`bool l_getManualPulseControl()`**: Gets whether the pulse effect is being controlled manually via Lua or automatically by the C++ engine.
+
+* **`void l_setManualPulseControl(bool value)`**: Sets whether the pulse effect is being controlled manually via Lua or automatically by the C++ engine to `value`.
+
+* **`bool l_getManualBeatPulseControl()`**: Gets whether the beat pulse effect is being controlled manually via Lua or automatically by the C++ engine.
+
+* **`void l_setManualBeatPulseControl(bool value)`**: Sets whether the beat  pulse effect is being controlled manually via Lua or automatically by the C++ engine to `value`.
+
 * **`unsigned long long l_getCurrentIncrements()`**: Gets the current amount of times the level has incremented. Very useful for keeping track of levels.
 
 * **`void l_setCurrentIncrements(unsigned long long value)`**: Sets the current amount of times the level has incremented to `value`. This function is utterly pointless to use unless you are tracking this variable.
@@ -364,6 +377,26 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 * **`bool l_getOfficial()`**: Return `true` if "official mode" is enabled, `false` otherwise.
 
 * **`void l_resetTime()`**: Resets the lever time to zero, also resets increment time and pause time.
+
+* **`float l_getPulse()`**: Gets the current pulse value, which will vary between `l_getPulseMin()` and `l_getPulseMax()` unless manually overridden.
+
+* **`void l_setPulse(float value)`**: Sets the current pulse value to `value`.
+
+* **`float l_getPulseDirection()`**: Gets the current pulse direction value, which will either be `-1` or `1` unless manually overridden.
+
+* **`void l_setPulseDirection(float value)`**: Sets the current pulse direction value to `value`. Valid choices are `-1` or `1`.
+
+* **`float l_getPulseDelay()`**: Gets the current pulse delay value, which will vary between `0` and `l_getPulseDelayMax()` unless manually overridden.
+
+* **`void l_setPulseDelay(float value)`**: Sets the current pulse delay value to `value`.
+
+* **`float l_getBeatPulse()`**: Gets the current beat pulse value, which will vary between `0` and `l_getBeatPulseMax()` unless manually overridden.
+
+* **`void l_setBeatPulse(float value)`**: Sets the current beat pulse value to `value`.
+
+* **`float l_getBeatPulseDelay()`**: Gets the current beat pulse delay value, which will vary between `0` and `l_getBeatPulseDelayMax()` unless manually overridden.
+
+* **`void l_setBeatPulseDelay(float value)`**: Sets the current beat pulse delay value to `value`.
 
 
 ## Style Functions (s_)
@@ -468,7 +501,19 @@ Below are the style functions, which can be identified with the "s_" prefix. The
 
 * **`void s_setCapColorMainDarkened()`**: Set the color of the center polygon to match the main style color, darkened.
 
-* **`void s_setCapColorByIndex(int index)`**: Set the color of the center polygon to match the  style color with index `index`.
+* **`void s_setCapColorByIndex(int index)`**: Set the color of the center polygon to match the style color with index `index`.
+
+* **`tuple<int, int, int, int> s_getMainColor()`**: Return the current main color computed by the level style.
+
+* **`tuple<int, int, int, int> s_getPlayerColor()`**: Return the current player color computed by the level style.
+
+* **`tuple<int, int, int, int> s_getTextColor()`**: Return the current text color computed by the level style.
+
+* **`tuple<int, int, int, int> s_get3DOverrideColor()`**: Return the current 3D override color computed by the level style.
+
+* **`tuple<int, int, int, int> s_getCapColorResult()`**: Return the current cap color result color computed by the level style.
+
+* **`tuple<int, int, int, int> s_getColor(int index)`**: Return the current color with index `index` computed by the level style.
 
 
 ## Wall Functions (w_)
@@ -488,21 +533,35 @@ Below are the basic wall functions, which can be identified with the "w_" prefix
 
 ## Custom Wall Functions (cw_)
 
-Below are the custom wall functions, which can be identified with the "cw_" prefix. These are 2.0 exclusive functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to customize individual walls and their properties and make the most out of them.
+Below are the custom wall functions, which can be identified with the "cw_" prefix. These are 2.0 exclusive functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to customize individual walls and their properties and make the most out of them. 
 
 * **`int cw_create()`**: Create a new custom wall and return a integer handle to it.
+
+* **`int cw_createDeadly()`**: Create a new deadly custom wall and return a integer handle to it.
+
+* **`int cw_createNoCollision()`**: Create a new custom wall without collision and return a integer handle to it.
 
 * **`void cw_destroy(int cwHandle)`**: Destroy the custom wall represented by `cwHandle`.
 
 * **`void cw_setVertexPos(int cwHandle, int vertexIndex, float x, float y)`**: Given the custom wall represented by `cwHandle`, set the position of its vertex with index `vertexIndex` to `{x, y}`.
 
+* **`void cw_moveVertexPos(int cwHandle, int vertexIndex, float offsetX, float offsetY)`**: Given the custom wall represented by `cwHandle`, add `{offsetX, offsetY}` to the position of its vertex with index `vertexIndex`.
+
+* **`void cw_moveVertexPos4Same(int cwHandle, float offsetX, float offsetY)`**: Given the custom wall represented by `cwHandle`, add `{offsetX, offsetY}` to the position of its vertex with indices `0`, `1`, `2`, and `3`.
+
 * **`void cw_setVertexColor(int cwHandle, int vertexIndex, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertex with index `vertexIndex` to `{r, g, b, a}`.
+
+* **`void cw_setVertexPos4(int cwHandle, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3)`**: Given the custom wall represented by `cwHandle`, set the position of its vertex with index `0` to `{x0, y0}`, index `1` to `{x1, y1}`, index `2` to `{x2, y2}`, index `3` to `{x3, y3}`. More efficient than invoking `cw_setVertexPos` four times in a row.
+
+* **`void cw_setVertexColor4(int cwHandle, int r0, int g0, int b0, int a0, int r1, int g1, int b1, int a1, int r2, int g2, int b2, int a2, int r3, int g3, int b3, int a3)`**: Given the custom wall represented by `cwHandle`, set the color of its vertex with index `0` to `{r0, g0, b0, a0}`, index `1` to `{r1, g1, b1, a1}`, index `2` to `{r2, g2, b2, a2}`, index `3` to `{r3, g3, b3, a3}`. More efficient than invoking `cw_setVertexColor` four times in a row.
+
+* **`void cw_setVertexColor4Same(int cwHandle, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertices with indiced `0`, `1`, `2`, and `3' to `{r, g, b, a}`. More efficient than invoking `cw_setVertexColor` four times in a row.
 
 * **`void cw_setCollision(int cwHandle, bool collision)`**: Given the custom wall represented by `cwHandle`, set the collision of the custom wall to `collision`. If false, the player cannot die from this wall and can move through the wall. By default, all custom walls can collide with the player.
 
 * **`void cw_setDeadly(int cwHandle, bool deadly)`**: Given the custom wall represented by `cwHandle`, set wherever it instantly kills player on touch. This is highly recommended for custom walls that are either very small or very thin and should definitively kill the player.
 
-* **`void cw_setKillingSide(int cwHandle, unsigned int side)`**: Given the custom wall represented by `cwHandle`, set which one of its sides should beyond any doubt cause the death of the player. Acceptable values are 0 to 3. In a standard wall, side 0 is the side closer to the center. This parameter is useless if the custom wall is deadly.
+* **`void cw_setKillingSide(int cwHandle, unsigned int side)`**: Given the custom wall represented by `cwHandle`, set which one of its sides should beyond any doubt cause the death of the player. Acceptable values are `0` to `3`. In a standard wall, side `0` is the side closer to the center. This parameter is useless if the custom wall is deadly.
 
 * **`bool cw_getCollision(int cwHandle)`**: Given the custom wall represented by `cwHandle`, get whether it can collide with player or not.
 
@@ -511,6 +570,8 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 * **`unsigned int cw_getKillingSide(int cwHandle)`**: Given the custom wall represented by `cwHandle`, get which one of its sides always causes the death of the player.
 
 * **`tuple<float, float> cw_getVertexPos(int cwHandle, int vertexIndex)`**: Given the custom wall represented by `cwHandle`, return the position of its vertex with index `vertexIndex`.
+
+* **`tuple<float, float, float, float, float, float, float, float> cw_getVertexPos4(int cwHandle)`**: Given the custom wall represented by `cwHandle`, return the position of its vertics with indices `0`, `1`, `2`, and `3`, as a tuple.
 
 * **`void cw_clear()`**: Remove all existing custom walls.
 
