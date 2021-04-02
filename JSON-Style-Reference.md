@@ -1,9 +1,8 @@
-# What are Styles?
+# Styles
 Another huge component of making the level is the style. Styles are what give levels their appearances, from the background panels all the way to wall color and even text. Colors are done either through dynamic colors, which rely on a hue cycle to display colors, to a static RGBA color that can pulse by an offset. 
 
 However, you can also configure things like the skew or other 3D aspects through a style. Anything that has to do with appearance, you will use a style for. Styles are written with JSON files and are preloaded in the game (you will have to use asset refreshing in debug mode to update a style in-game).
 
-# The JSON fields and how they work
 This gives a complete reference to how styles work and how they are parsed. Courtesy of Syyrion for writing this reference. Rewritten to work for markdown by Synth Morxemplum.
 
 ## The Hue Attributes
@@ -82,3 +81,26 @@ These attributes, signaled by the "3D_" prefix, are directly involved in alterin
 
 **`"3D_override_color": <tuple (int, int, int, int)>` (Optional)**: The 3D layers no longer focus on the main color and instead focus on this RGBA value. Unlike other color objects, this doesn't support a pulse or dynamic colors.
 
+## The Color Object
+This section goes over all of the attributes of the color object. Colors are their own object in JSON and have their own specific set of attributes. However, for certain attributes that may use color objects, there may be more or fewer attributes of the color object. Any exceptions will be noted in the attribute when necessary. 
+
+**`"dynamic": <boolean>`**: Determines whether color is affected by hue options. If true, the `"value"` tag is ignored. However the `"pulse"` tag is not, so color can be affected by hue and pulse at the same time.  
+**Default Value:** false
+
+**`"dynamic_darkness": <float>`**: Modifies the darkness of the color if `"dynamic"` is set to true. This tag is ignored if `"dynamic"` is false. This value exhibits similar behavior to `"3D_darken_multiplier"`.  
+**Default Value:** 1.0
+
+**`"dynamic_offset": <boolean>`**: Enables dynamic offset. This tag is ignored if `"dynamic"` is false. _It is discouraged to use this attribute because it's behavior is undefined and unpredictable._  
+**Default Value:** false
+
+**`"offset": <float>`**: `"dynamic_offset"` value. This tag is ignored if `"dynamic"` is false. _It is discouraged to use this attribute because it's behavior is undefined and unpredictable._  
+**Default Value:** 0
+
+**`"hue_shift": <float>`**: How much the dynamic color is offset from the global hue pulse value. This tag is ignored if `"dynamic"` is false. Like with `"hue_min"` and `"hue_max"`, keep the values between 0 and 360.  
+**Default Value:** 0
+
+**`"value": <tuple (int, int, int, int)>`**: The per-channel RGBA values on static colors. Accepts integers only between 0 and 255. Any values outside this range are clamped.  
+**Default Value:** [0, 0, 0, 0] (Black Transparent)
+
+**`"pulse": <tuple (int, int, int, int)>`**: The per-channel RGBA pulse factors. Each value is first multiplied by the current pulse value, then added the respective value channel. Accepts integers from -255 to 255. Any values outside this range are clamped.  
+**Default Value:** [0, 0, 0, 0] (No Pulse)
