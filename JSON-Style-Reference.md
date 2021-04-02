@@ -1,9 +1,14 @@
+# Metadata Attributes
+These are attributes to help tell the Open Hexagon engine what the JSON is and what it is about.
+
+**`"id": <string>`**: The unique ID that corresponds to this style and helps give the style identity. It is a conventional standard to make the id the same name as the file name without the extension. _This is a required attribute and must be provided in all JSON files!_
+
 # Styles
 Another huge component of making the level is the style. Styles are what give levels their appearances, from the background panels all the way to wall color and even text. Colors are done either through dynamic colors, which rely on a hue cycle to display colors, to a static RGBA color that can pulse by an offset. 
 
 However, you can also configure things like the skew or other 3D aspects through a style. Anything that has to do with appearance, you will use a style for. Styles are written with JSON files and are preloaded in the game (you will have to use asset refreshing in debug mode to update a style in-game).
 
-This gives a complete reference to how styles work and how they are parsed. Courtesy of Syyrion for writing this reference. Rewritten to work for markdown by Synth Morxemplum.
+This gives a complete reference to how styles work and how they are parsed. Courtesy of Syyrion for originally writing this reference. Rewritten to work for markdown and additional style attributes by Synth Morxemplum.
 
 ## The Hue Attributes
 These are attributes that directly involve setting the boundaries of the hue and how they work. By changing these settings, you are directing affecting all dynamic colors in the style. The range that hue can go is from 0-360. Any boundaries out of this range will have a lingering red.
@@ -90,7 +95,7 @@ This section goes over all of the attributes of the color object. Colors are the
 **`"dynamic_darkness": <float>`**: Modifies the darkness of the color if `"dynamic"` is set to true. This tag is ignored if `"dynamic"` is false. This value exhibits similar behavior to `"3D_darken_multiplier"`.  
 **Default Value:** 1.0
 
-**`"dynamic_offset": <boolean>`**: Enables dynamic offset. This tag is ignored if `"dynamic"` is false. _It is discouraged to use this attribute because it's behavior is undefined and unpredictable._  
+**`"dynamic_offset": <boolean>`**: Enables dynamic offset. This tag is ignored if `"dynamic"` is false. _It is discouraged to use this attribute because its behavior is undefined and unpredictable._  
 **Default Value:** false
 
 **`"offset": <float>`**: `"dynamic_offset"` value. This tag is ignored if `"dynamic"` is false. _It is discouraged to use this attribute because it's behavior is undefined and unpredictable._  
@@ -102,5 +107,24 @@ This section goes over all of the attributes of the color object. Colors are the
 **`"value": <tuple (int, int, int, int)>`**: The per-channel RGBA values on static colors. Accepts integers only between 0 and 255. Any values outside this range are clamped.  
 **Default Value:** [0, 0, 0, 0] (Black Transparent)
 
-**`"pulse": <tuple (int, int, int, int)>`**: The per-channel RGBA pulse factors. Each value is first multiplied by the current pulse value, then added the respective value channel. Accepts integers from -255 to 255. Any values outside this range are clamped.  
+**`"pulse": <tuple (int, int, int, int)>`**: The per-channel RGBA pulse factors. Each value is first multiplied by the current pulse value, then added to the respective value channel. Accepts integers from -255 to 255. Any values outside this range are clamped.  
 **Default Value:** [0, 0, 0, 0] (No Pulse)
+
+## The Color Attributes
+These are the color attributes for the style. These tend to be the most focused on attributes for a style, as they make up for the colors you see in a level. Most of these attributes take in color objects, which is documented in the previous section.
+
+**`"main": <color object>`**: The main color of the style. This will affect the color of standard walls, the polygon outline, the text color, and the player color. _This is a required attribute and must be provided!_
+
+**`"cap_color": <multiple acceptable parameters>` (Optional)**: This allows to configure the color of the cap (the part that fills the center polygon). There are multiple formats that can be accepted for this.
+* `"cap_color": "main"`: When the string "main" is offered, the cap color will follow the exact same color as the `"main"` attribute, making it look like there is no cap at all.
+* `"cap_color": "main_darkened"`: When the string "main_darkened" is offered, the cap color will be based on the `"main"` attribute, but will be slightly darker than the actual main color. This is based on the first rediscovered builds of Open Hexagon 2.x. 
+* `"cap_color": {"legacy": true, "index": 0}`: When this is offered, the cap color will base its color on the first background panel, similar to how cap color is done in Open Hexagon Legacy (1.92). Changing the `"index"` field will change which background panel to reference color from. _This is the fallback value for cap color if the cap color field is not given_.
+* `"cap_color": { "legacy": false, <color object attributes>}`: When this is offered, cap color will then start to accept color object attributes and can be fully customizable to the pack developer's liking.
+
+**`"player_color": <color object>` (Optional)**: Overrides the player color with the use of a color object.  
+**Default Value:** The color of `"main"`.
+
+**`"text_color": <color object>` (Optional, but highly recommended)**: Overrides the text on the screen with the use of a color object. It is highly recommended to fill out this attribute, as it helps resolve visibility issues with a transparent `"main"` and also makes sure that your level is legible on the level selection menu.
+**Default Value:** The color of `"main"`.
+
+**`"colors": <JSON array of color objects>`**: Supplies the colors for the background panels in sequenction order. Pattern repeats once end of list is reached. If there are more colors than sides, the leftover colors are discarded. _This is a required attribute and must be provided!_
