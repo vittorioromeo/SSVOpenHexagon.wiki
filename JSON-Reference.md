@@ -4,6 +4,7 @@ Below is a full reference of the JSON files in Open Hexagon, including pack, lev
 
 ## Table Of Contents
 * [Metadata Attributes](#metadata-attributes)
+* [Packs](#packs)
 * [Levels](#levels)
     * [Level Information](#level-information)
     * [Level Properties](#level-properties)
@@ -20,6 +21,21 @@ Below is a full reference of the JSON files in Open Hexagon, including pack, lev
 These are attributes to help tell the Open Hexagon engine what the JSON is and what it is about.
 
 **`"id": <string>`**: The unique ID that corresponds to this JSON and helps give the file identity. It is a conventional standard to make the id the same name as the file name without the extension. _This is a required attribute and must be provided in all JSON files!_
+
+# Packs
+Pack JSONs are what help define packs altogether and help pack developers keep their levels grouped into one place. Pack JSONs are also used to import dependencies. You will also see that pack JSONs are also called Pack Objects, as that terminology will be useful for dependencies.
+
+**`"disambiguator": <string>`**: A string attribute that makes sure that your pack will not conflict with other packs that may have the same name. Make sure to get creative and original with these, as you don't want somebody else to have this.
+
+**`"name": <string>`**: The name of your Open Hexagon pack.
+
+**`"author": <string>`**: The author who created this pack. Be sure to jot your name down, along with any contributors who may have involvement in working on your pack levels.
+
+**`"version": <int>`**: The current version of the pack. Not practical for actual packs, but does have importance for dependencies. Just keep this at 1 if you don't know how to fill this out.
+
+**`"priority": <float>`**: Gives a priority value to this pack. Like with level priorities, Open Hexagon sorts packs on minimum priority, so lower values go earlier in the list. _This attribute may be removed in a future version of Open Hexagon._
+
+**`"dependencies": <JSON array of modified pack objects>`**: Any libraries or other packs will be imported if their pack object is specified in this array. Dependencies use modified pack objects because they replace the `"version"` attribute with a `"min_version"` attribute, which is useful to ensure version checking and that the dependency has all of the necessary scripts and functions needed to make the pack function as intended.
 
 # Levels
 Level JSONs give the essentials of what makes a level selectable and playable. It takes other assets and links them together to create the level. Without these, you can't play any levels in a pack. Each attribute in a level JSON is crucial and you can't have a level without them. This gives a complete reference to how level JSONs work. Level JSONs use camel case for their naming convention.
