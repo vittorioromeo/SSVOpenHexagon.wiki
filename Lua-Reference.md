@@ -1,18 +1,18 @@
-*   [Lua Reference](#lua-reference)
-    *   [Core Functions](#core-functions)
-    *   [Utility Functions (u_)](#utility-functions-u_)
-    *   [Audio Functions (a_)](#audio-functions-a_)
-    *   [Main Timeline Functions (t_)](#main-timeline-functions-t_)
-    *   [Event Timeline Functions (e_)](#event-timeline-functions-e_)
-    *   [Level Functions (l_)](#level-functions-l_)
-    *   [Style Functions (s_)](#style-functions-s_)
-    *   [Wall Functions (w_)](#wall-functions-w_)
-    *   [Custom Wall Functions (cw_)](#custom-wall-functions-cw_)
-    *   [Miscellaneous Functions](#miscellaneous-functions)
-
 # Lua Reference
 
 Below is the full reference for all of the Lua functions that you can use in the entire game.
+
+## Table of Contents
+*   [Core Functions](#core-functions)
+*   [Utility Functions (u_)](#utility-functions-u_)
+*   [Audio Functions (a_)](#audio-functions-a_)
+*   [Main Timeline Functions (t_)](#main-timeline-functions-t_)
+*   [Event Timeline Functions (e_)](#event-timeline-functions-e_)
+*   [Level Functions (l_)](#level-functions-l_)
+*   [Style Functions (s_)](#style-functions-s_)
+*   [Wall Functions (w_)](#wall-functions-w_)
+*   [Custom Wall Functions (cw_)](#custom-wall-functions-cw_)
+*   [Miscellaneous Functions](#miscellaneous-functions)
 
 ## Core Functions
 
