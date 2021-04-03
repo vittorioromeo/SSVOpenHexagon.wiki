@@ -13,6 +13,7 @@
 * [Building Instructions](Building-Instructions)
 * [Workshop 101](Workshop-101)
 * [Lua Reference](Lua-Reference)
+* [JSON Reference](JSON-Reference)
 
 ## Need help?
 
