@@ -1,12 +1,24 @@
+# JSON Reference
+
+Below is a full reference of the JSON files in Open Hexagon, including pack, level, style, and music metadata. JSONs are metadata files in Open Hexagon that help give information about different assets or provide data about various different levels and packs. JSONs are preloaded into the Open Hexagon engine and unlike Lua files, they do not update upon saving. To be able to update JSON assets in-game, you will need to press F5 in Debug Mode to perform an asset refresh on an individual level, which will only work if the `"id"` attribute matches the file name.
+
+## Table Of Contents
+* [Metadata Attributes](#metadata-attributes)
+* [Styles](#styles)
+    * [Hue Attributes](#the-hue-attributes)
+    * [Pulse Attributes](#the-pulse-attributes)
+    * [Miscellaneous Attributes](#miscellaneous-style-attributes)
+    * [Pseudo-3D Attributes](#pseudo-3d-effects)
+    * [Color Object](#the-color-object)
+    * [Color Attributes](#the-color-attributes)
+
 # Metadata Attributes
 These are attributes to help tell the Open Hexagon engine what the JSON is and what it is about.
 
-**`"id": <string>`**: The unique ID that corresponds to this style and helps give the style identity. It is a conventional standard to make the id the same name as the file name without the extension. _This is a required attribute and must be provided in all JSON files!_
+**`"id": <string>`**: The unique ID that corresponds to this JSON and helps give the file identity. It is a conventional standard to make the id the same name as the file name without the extension. _This is a required attribute and must be provided in all JSON files!_
 
 # Styles
-Another huge component of making the level is the style. Styles are what give levels their appearances, from the background panels all the way to wall color and even text. Colors are done either through dynamic colors, which rely on a hue cycle to display colors, to a static RGBA color that can pulse by an offset. 
-
-However, you can also configure things like the skew or other 3D aspects through a style. Anything that has to do with appearance, you will use a style for. Styles are written with JSON files and are preloaded in the game (you will have to use asset refreshing in debug mode to update a style in-game).
+Styles are what give levels their appearances, from the background panels all the way to wall color and even text. Colors are done either through dynamic colors, which rely on a hue cycle to display colors, to a static RGBA color that can pulse by an offset. However, you can also configure things like the skew or other 3D aspects through a style. Anything that has to do with appearance, you will use a style for.
 
 This gives a complete reference to how styles work and how they are parsed. Courtesy of Syyrion for originally writing this reference. Rewritten to work for markdown and additional style attributes by Synth Morxemplum.
 
@@ -45,7 +57,7 @@ Not to be confused with the level pulse, these attributes affect how objects wit
 **`"pulse_increment": <float>`**: Amount to increment/decrement the pulse value each frame.  
 **Default Value:** 0
 
-## Miscellaneous Level Options
+## Miscellaneous Style Attributes
 Here are some other miscellaneous basic style attributes that don't belong in other attributes.
 
 **`"max_swap_time": <float>`**: The panel color swap time. Represents the length of one period in frames (i.e. setting it to 60 will swap the panels every 0.5 seconds (assuming 60 fps)). Set to 0 or less to disable.  
