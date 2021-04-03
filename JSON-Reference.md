@@ -4,6 +4,10 @@ Below is a full reference of the JSON files in Open Hexagon, including pack, lev
 
 ## Table Of Contents
 * [Metadata Attributes](#metadata-attributes)
+* [Levels](#levels)
+    * [Level Information](#level-information)
+    * [Level Properties](#level-properties)
+    * [Linking Attributes](#linking-attributes)
 * [Styles](#styles)
     * [Hue Attributes](#the-hue-attributes)
     * [Pulse Attributes](#the-pulse-attributes)
@@ -17,8 +21,38 @@ These are attributes to help tell the Open Hexagon engine what the JSON is and w
 
 **`"id": <string>`**: The unique ID that corresponds to this JSON and helps give the file identity. It is a conventional standard to make the id the same name as the file name without the extension. _This is a required attribute and must be provided in all JSON files!_
 
+# Levels
+Level JSONs give the essentials of what makes a level selectable and playable. It takes other assets and links them together to create the level. Without these, you can't play any levels in a pack. Each attribute in a level JSON is crucial and you can't have a level without them. This gives a complete reference to how level JSONs work. Level JSONs use camel case for their naming convention.
+
+## Level Information
+These are basic descriptors that help give the player information about your level.
+
+**`"name": <string>`**: The name of the level. You can have your JSON id match up to this if you want to, but it's not required.
+
+**`"description": <string>`**: The description that you will put in to help describe your level. For a description, you can put in something whimsical if you want to if it helps establish a theme for your pack. However, it is also a good idea to use the description to describe any specific mechanics pertaining to the level and how to utilize them, so users know how the level works.
+
+**`"author": <string>`**: The name of the person who made the level. You'll want to jot down your name here because I'm hoping that you are the one who made the level (Don't be a plagiarist!).
+
+## Level Properties
+These are properties that don't necessarily describe the level to the user, but it tells Open Hexagon how to manage your level.
+
+**`"menuPriority": <int>`**: An integer that gives a priority value for the level. Levels in Open Hexagon are organized by minimum priority, meaning lower values get placed earlier in their pack.
+
+**`"selectable": <boolean>`**: A boolean that determines whether the level can be selected and played from the menu. For the most part, you want to set this to true. _This attribute is currently broken at the moment. I gave a fix, but Vee won't accept it *angery*_
+
+**`"difficultyMults": <JSON array of floats>`**: A JSON array that contains different difficulty multipliers for the level. Values greater than 1 indicate a harder difficulty for more experienced players to play on, while a value less than 1 would indicate an easier difficulty for novice players. Adding 1 to the table is not needed, because 1 is already added by default to every level.
+
+## Linking Attributes
+These are attributes that will reference other JSON ids and files to link the level together and create it.
+
+**`"styleId": <string>`**: The JSON id that refers to a style the level will have. The corresponding style will show up in the menu and in the level until the style is changed through Lua.
+
+**`"musicId": <string>`**: The JSON id that refers to the music the level will have. The music metadata from the JSON is applied to the menu and the music file in the JSON will play when the level starts.
+
+**`"luaFile": <string>`**: The file path to a Lua file. This will give the level its logic and functionality. The starting directory for the file path is the pack folder itself, but by convention, it is a good idea to have a Scripts folder to contain all of your Lua scripts and a sub-directory for scripts to all of the levels. Most of the time, you will see `Scripts/Levels/<level_name>.lua` in this field.
+
 # Styles
-Styles are what give levels their appearances, from the background panels all the way to wall color and even text. Colors are done either through dynamic colors, which rely on a hue cycle to display colors, to a static RGBA color that can pulse by an offset. However, you can also configure things like the skew or other 3D aspects through a style. Anything that has to do with appearance, you will use a style for.
+Styles are what give levels their appearances, from the background panels all the way to wall color and even text. Colors are done either through dynamic colors, which rely on a hue cycle to display colors, to a static RGBA color that can pulse by an offset. However, you can also configure things like the skew or other 3D aspects through a style. Anything that has to do with appearance, you will use a style for. Style JSONs use snake case for their naming convention.
 
 This gives a complete reference to how styles work and how they are parsed. Courtesy of Syyrion for originally writing this reference. Rewritten to work for markdown and additional style attributes by Synth Morxemplum.
 
@@ -136,7 +170,7 @@ These are the color attributes for the style. These tend to be the most focused 
 **`"player_color": <color object>` (Optional)**: Overrides the player color with the use of a color object.  
 **Default Value:** The color of `"main"`.
 
-**`"text_color": <color object>` (Optional, but highly recommended)**: Overrides the text on the screen with the use of a color object. It is highly recommended to fill out this attribute, as it helps resolve visibility issues with a transparent `"main"` and also makes sure that your level is legible on the level selection menu.
+**`"text_color": <color object>` (Optional, but highly recommended)**: Overrides the text on the screen with the use of a color object. It is highly recommended to fill out this attribute, as it helps resolve visibility issues with a transparent `"main"` and also makes sure that your level is legible on the level selection menu.  
 **Default Value:** The color of `"main"`.
 
-**`"colors": <JSON array of color objects>`**: Supplies the colors for the background panels in sequenction order. Pattern repeats once end of list is reached. If there are more colors than sides, the leftover colors are discarded. _This is a required attribute and must be provided!_
+**`"colors": <JSON array of color objects>`**: Supplies the colors for the background panels in sequential order. The pattern repeats once the end of the list is reached. If there are more colors than sides, the leftover colors are discarded. _This is a required attribute and must be provided!_
