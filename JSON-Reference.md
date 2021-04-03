@@ -1,5 +1,3 @@
-# JSON Reference
-
 Below is a full reference of the JSON files in Open Hexagon, including pack, level, style, and music metadata. JSONs are metadata files in Open Hexagon that help give information about different assets or provide data about various different levels and packs. JSONs are preloaded into the Open Hexagon engine and unlike Lua files, they do not update upon saving. To be able to update JSON assets in-game, you will need to press F5 in Debug Mode to perform an asset refresh on an individual level, which will only work if the `"id"` attribute matches the file name.
 
 ## Table Of Contents
