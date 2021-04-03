@@ -1,13 +1,11 @@
-*   [Workshop 101](#workshop-101)
-    *   [Getting Started](#getting-started)
-        *   [Prerequisites](#prerequisites)
-        *   [Content Structure](#content-structure)
-    *   [Creating your First Custom Level](#creating-your-first-custom-level)
-    *   [Uploading to the Steam Workshop](#uploading-to-the-steam-workshop)
+This document will guide you through the process of making and uploading a level to the Steam Workshop.
 
-# Workshop 101
-
-This document will guide you through the process of uploading a level to the Steam Workshop.
+## Table of Contents
+*   [Getting Started](#getting-started)
+    *   [Prerequisites](#prerequisites)
+    *   [Content Structure](#content-structure)
+*   [Creating your First Custom Level](#creating-your-first-custom-level)
+*   [Uploading to the Steam Workshop](#uploading-to-the-steam-workshop)
 
 ## Getting Started
 
@@ -21,7 +19,7 @@ It is recommended to be somewhat familiar with both languages before diving into
 
 - [Learn X in Y minutes: JSON](https://learnxinyminutes.com/docs/json/)
 
-Check out the [Lua Reference](https://github.com/SuperV1234/SSVOpenHexagon/wiki/Lua-Reference) page for all the Lua functions you can use in the game.
+Check out the [Lua Reference](https://github.com/SuperV1234/SSVOpenHexagon/wiki/Lua-Reference) page for all the Lua functions you can use in the game. In addition, check out the [JSON Reference](https://github.com/SuperV1234/SSVOpenHexagon/wiki/JSON-Reference) page to know all of the attributes for the different types of JSONs in the game.
 
 ### Content Structure
 
@@ -39,7 +37,7 @@ Open Hexagon custom content is organized in the following hierarchy:
   - **Styles** *(folder containing visual style JSON metadata files)*
     - **`mystyle.json`**
 
-Therefore, the main unit of work that can be published and installed is a **pack**. Inside a pack, you can have an arbitrary number of **levels**, **musics**, **scripts**, and **styles**. A completed level requires a **level `.json` metadata file**, **music `.ogg` file**, **music `.json` metadata file**, **level `.lua` script**, and a **style `.json` file**. All the separate files are linked together by **textual identifiers**, specified in the `.json` metadata files.
+Therefore, the main unit of work that can be published and installed is a **pack**. Inside a pack, you can have an arbitrary number of **levels**, **musics**, **scripts**, and **styles**. A completed level requires a [level `.json` metadata file](https://github.com/SuperV1234/SSVOpenHexagon/wiki/JSON-Reference#levels), **music `.ogg` file**, [music `.json` metadata file](https://github.com/SuperV1234/SSVOpenHexagon/wiki/JSON-Reference#music), **level `.lua` script**, and a [style `.json` file](https://github.com/SuperV1234/SSVOpenHexagon/wiki/JSON-Reference#styles). All the separate files are linked together by [linking attributes](https://github.com/SuperV1234/SSVOpenHexagon/wiki/JSON-Reference#linking-attributes), specified in the level `.json` metadata files.
 
 ## Creating your First Custom Level
 
@@ -50,11 +48,11 @@ After that, rename the pasted `2157745755` to something else (e.g. `MyFirstPack`
 
 Delete the `Example Workshop Level.workshop.json` file (as it will be generated automatically when you upload your pack to the workshop), and the preview image `.png` file, as you will provide one yourself later.
 
-Start by taking a look at `pack.json` - there are multiple fields to change. Note that Open Hexagon expects every single level pack to have a unique id - therefore, to minimize the chance of collisions between packs made by different authors, you should specify a sufficiently unique `"disambiguator"` that is very unlikely someone else might accidentally use. Such field will not be displayed in game, so it can be completely arbitrary. The rest of the fields also participate in the calculation of the final pack id, so all of your packs can share the same `"disambiguator"`, provided that they do have different names (as they rightfully should). The `"version"` field is useful for keeping track of changes and updates of your custom level pack. You should bump it up by one whenever you make changes to your pack and re-upload it to the workshop.
+Start by taking a look at `pack.json` - there are multiple fields to change. Note that Open Hexagon expects every single level pack to have a unique id - therefore, to minimize the chance of collisions between packs made by different authors, you should specify a sufficiently unique `"disambiguator"` that is very unlikely someone else might accidentally use. Such field will not be displayed in game, so it can be completely arbitrary. You should fill out the rest of the pack JSON with the information you like. All available attributes for the pack JSON can be found [here](https://github.com/SuperV1234/SSVOpenHexagon/wiki/JSON-Reference#packs).
 
 After that, you should explore the other folders and see how things work. The `.json` and `.lua` files are commented, so you should have enough context to figure out how things are linked together and what role they play.
 
-The level logic is stored in `Scripts/Levels/examplelevel.lua`. Please refer to the [Lua Reference](https://github.com/SuperV1234/SSVOpenHexagon/wiki/Lua-Reference) to figure out what the used functions do, and to discover new functions to play around with. You will notice a bunch of `u_execScript` calls at the top of the Lua file - these are other scripts that the level script depends on. Dependencies should always be provided as part of your pack folder<a href="#note2" id="note2ref"><sup>2</sup></a>.
+The level logic is stored in `Scripts/Levels/examplelevel.lua`. Please refer to the [Lua Reference](https://github.com/SuperV1234/SSVOpenHexagon/wiki/Lua-Reference) to figure out what the used functions do, and to discover new functions to play around with. You will notice a bunch of `u_execScript` and `u_execDependencyScript` calls at the top of the Lua file - these are other scripts that the level script depends on. Dependencies should always be provided as part of your pack folder<a href="#note2" id="note2ref"><sup>2</sup></a>.
 
 Now it's up to you! Explore the dependencies, experiment with the code, add your own music<a href="#note3" id="note3ref"><sup>3</sup></a>, and - when you're satisfied - share your pack on the workshop and ask for feedback from other players, in order to perfect it. Keep in mind that you can join our official Discord before or during level development to ask for help and share your ideas - see [Where to get Help](#where-to-get-help) for more information.
 
@@ -94,4 +92,4 @@ Finally, you can write `2` and press *enter* to add a preview image to your work
 
 4: If you are not sure where Open Hexagon is installed, you can navigate to the folder by right-clicking on Open Hexagon in your Steam library, selecting "Properties", going to the "Local Files" tab, and then clicking on the "Browse Local Files" button.<a id="note4" href="#note4ref">↩︎</a>
 
-5: Or any existing id for a workshop item you own, if you intend to update it rather than creating a new one.<a id="note5" href="#note5ref">↩︎</a>
+5: Or any existing id for a workshop item you own, if you intend to update it rather than creating a new one. If you need to get the ID for an existing pack you want to update, you can always extract it from the URL by visiting your pack on the Steam Workshop and taking the digits at the end of the URL.<a id="note5" href="#note5ref">↩︎</a>
