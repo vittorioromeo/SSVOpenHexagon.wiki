@@ -16,6 +16,10 @@ Below is a full reference of the JSON files in Open Hexagon, including pack, lev
     * [Pseudo-3D Attributes](#pseudo-3d-effects)
     * [Color Object](#the-color-object)
     * [Color Attributes](#the-color-attributes)
+* [Music](#music)
+    * [Music Information](#music-information)
+    * [Timestamp Object](#the-timestamp-object)
+    * [Music Properties](#music-properties)
 
 # Metadata Attributes
 These are attributes to help tell the Open Hexagon engine what the JSON is and what it is about.
@@ -190,3 +194,27 @@ These are the color attributes for the style. These tend to be the most focused 
 **Default Value:** The color of `"main"`.
 
 **`"colors": <JSON array of color objects>`**: Supplies the colors for the background panels in sequential order. The pattern repeats once the end of the list is reached. If there are more colors than sides, the leftover colors are discarded. _This is a required attribute and must be provided!_
+
+# Music
+Music JSONs work quite similarly to level JSONs: they link a music asset to the game. Music JSONs also give metadata about the track they are linked to and also give some properties on how they work in Open Hexagon. _Music files must be in the OGG Vorbis format._ **Music may be subject to copyright. Please be sure that you are using music with the artist's permission or have the music licensed.**
+
+## Music Information
+Some basic descriptors for the music information. In addition, it also helps link the JSON to an audio file.
+
+**`"name": <string>`**: The name of the song that you are using for the level.
+
+**`"author": <string>`**: The name of the artist or group that created the song.
+
+**`"album": <string>` (Optional)**: The album that the music comes from. This used to be a requirement for music JSONs in Open Hexagon Legacy, but it is now completely optional.
+
+**`"file_name": <string>`**: The name of the audio file that contains the song (with the file extension). It is by convention that your music file has the name same as the JSON id.
+
+## The Timestamp Object
+This briefly goes over the timestamp JSON object, which is used to give timestamps on the music file.
+
+**`"time": <float>`**: Refers to a specific time in the audio file in seconds. 
+
+## Music Properties
+This goes over some other properties that the music JSON has and how it affects the game.
+
+**`"segments": <JSON array of Timestamp Objects>`**: The different possible segments where the music can start playing from. When a level session begins, it will always pick the first timestamp in the array. Any other attempt will pick a segment at random.
