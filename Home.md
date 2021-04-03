@@ -11,7 +11,7 @@
 ## Setup
 
 * [Building Instructions](Building-Instructions)
-* [Workshop 101](Workshop-101)
+* [Making Your First Level Pack](Making-Your-First-Level-Pack)
 * [Lua Reference](Lua-Reference)
 * [JSON Reference](JSON-Reference)
 
