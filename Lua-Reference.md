@@ -39,8 +39,7 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onPreDeath()`**: Similar to `onDeath`, but is also called if the player is invincible or if tutorial mode is enabled.
 
 <!-- START GENERATED DOCS HERE -->
-<!-- Generated from Open Hexagon v2.0.4 -->
-
+<!-- Generated from Open Hexagon v2.0.5 -->
 
 ## Utility Functions (u_)
 
@@ -64,15 +63,15 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`int u_getVersionMicro()`**: Returns the micro of the current version of the game
 
-* **`string u_getVersionString()`**: Returns the string representing the current version of the game
+* **`std::string u_getVersionString()`**: Returns the string representing the current version of the game
 
 * **`void u_setFlashEffect(float value)`**: Flash the screen with `value` intensity (from 0 to 255).
 
-* **`void u_log(string message)`**: Print out `message` to the console.
+* **`void u_log(std::string message)`**: Print out `message` to the console.
 
-* **`void u_execScript(string scriptFilename)`**: Execute the script located at `<pack>/Scripts/scriptFilename`.
+* **`void u_execScript(std::string scriptFilename)`**: Execute the script located at `<pack>/Scripts/scriptFilename`.
 
-* **`void u_execDependencyScript(string packDisambiguator, string packName, string packAuthor, string scriptFilename)`**: Execute the script provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`, located at `<dependeePack>/Scripts/scriptFilename`.
+* **`void u_execDependencyScript(std::string packDisambiguator, std::string packName, std::string packAuthor, std::string scriptFilename)`**: Execute the script provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`, located at `<dependeePack>/Scripts/scriptFilename`.
 
 * **`bool u_isKeyPressed(int keyCode)`**: Return `true` if the keyboard key with code `keyCode` is being pressed, `false` otherwise. The key code must match the definition of the SFML `sf::Keyboard::Key` enumeration.
 
@@ -102,43 +101,43 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`void u_eventKill()`**: *Add to the event timeline*: kill the player. **This function is deprecated and will be removed in a future version. Please use e_kill instead!**
 
-* **`void u_playSound(string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`. **This function is deprecated and will be removed in a future version. Please use a_playSound instead!**
+* **`void u_playSound(std::string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`. **This function is deprecated and will be removed in a future version. Please use a_playSound instead!**
 
-* **`void u_playPackSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and plays the specified file `fileName`. **This function is deprecated and will be removed in a future version. Please use a_playPackSound instead!**
+* **`void u_playPackSound(std::string fileName)`**: Dives into the `Sounds` folder of the current level pack and plays the specified file `fileName`. **This function is deprecated and will be removed in a future version. Please use a_playPackSound instead!**
 
 
 ## Audio Functions (a_)
 
 Below are the audio functions, which can be identified with the "a_" prefix. This library is capable of controlling everything audio with the game, including the level music and sounds. Set the music, play a specific sound, all of this is in the domain of this prefix.
 
-* **`void a_setMusic(string musicId)`**: Stop the current music and play the music with id `musicId`. The id is defined in the music `.json` file, under `"id"`.
+* **`void a_setMusic(std::string musicId)`**: Stop the current music and play the music with id `musicId`. The id is defined in the music `.json` file, under `"id"`.
 
-* **`void a_setMusicSegment(string musicId, int segment)`**: Stop the current music and play the music with id `musicId`, starting at segment `segment`. Segments are defined in the music `.json` file, under `"segments"`.
+* **`void a_setMusicSegment(std::string musicId, int segment)`**: Stop the current music and play the music with id `musicId`, starting at segment `segment`. Segments are defined in the music `.json` file, under `"segments"`.
 
-* **`void a_setMusicSeconds(string musicId, float time)`**: Stop the current music and play the music with id `musicId`, starting at time `time` (in seconds).
+* **`void a_setMusicSeconds(std::string musicId, float time)`**: Stop the current music and play the music with id `musicId`, starting at time `time` (in seconds).
 
-* **`void a_playSound(string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`.
+* **`void a_playSound(std::string soundId)`**: Play the sound with id `soundId`. The id must be registered in `assets.json`, under `"soundBuffers"`.
 
-* **`void a_playPackSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and plays the specified file `fileName`.
+* **`void a_playPackSound(std::string fileName)`**: Dives into the `Sounds` folder of the current level pack and plays the specified file `fileName`.
 
 * **`void a_syncMusicToDM(bool value)`**: This function, when called, overrides the user's preference of adjusting the music's pitch to the difficulty multiplier. Useful for levels that rely on the music to time events.
 
 * **`void a_setMusicPitch(float pitch)`**: Manually adjusts the pitch of the music by multiplying it by `pitch`. The amount the pitch shifts may change on DM multiplication and user's preference of the music pitch. **Negative values will not work!**
 
-* **`void a_overrideBeepSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new beep sound. This only applies to the particular level where this function is called.
+* **`void a_overrideBeepSound(std::string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new beep sound. This only applies to the particular level where this function is called.
 
-* **`void a_overrideIncrementSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new increment sound. This only applies to the particular level where this function is called.
+* **`void a_overrideIncrementSound(std::string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new increment sound. This only applies to the particular level where this function is called.
 
-* **`void a_overrideSwapSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new swap sound. This only applies to the particular level where this function is called.
+* **`void a_overrideSwapSound(std::string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new swap sound. This only applies to the particular level where this function is called.
 
-* **`void a_overrideDeathSound(string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new death sound. This only applies to the particular level where this function is called.
+* **`void a_overrideDeathSound(std::string fileName)`**: Dives into the `Sounds` folder of the current level pack and sets the specified file `fileName` to be the new death sound. This only applies to the particular level where this function is called.
 
 
 ## Main Timeline Functions (t_)
 
 Below are the main timeline functions, which can be identified with the "t_" prefix. These are functions that have effects on the main timeline itself, but they mainly consist of waiting functions. Using these functions helps time out your patterns and space them in the first place.
 
-* **`void t_eval(string code)`**: *Add to the main timeline*: evaluate the Lua code specified in `code`.
+* **`void t_eval(std::string code)`**: *Add to the main timeline*: evaluate the Lua code specified in `code`.
 
 * **`void t_clear()`**: Clear the main timeline.
 
@@ -155,7 +154,7 @@ Below are the main timeline functions, which can be identified with the "t_" pre
 
 Below are the event timeline functions, which can be identified with the "e_" prefix. These are functions that are similar to the Main Timeline functions, but they instead are for the event timeline as opposed to the main timeline. Use these functions to help set up basic events for the game, such as handling messages. Use ``e_eval`` to do more advanced events.
 
-* **`void e_eval(string code)`**: *Add to the event timeline*: evaluate the Lua code specified in `code`. (This is the closest you'll get to 1.92 events)
+* **`void e_eval(std::string code)`**: *Add to the event timeline*: evaluate the Lua code specified in `code`. (This is the closest you'll get to 1.92 events)
 
 * **`void e_kill()`**: *Add to the event timeline*: kill the player.
 
@@ -169,11 +168,11 @@ Below are the event timeline functions, which can be identified with the "e_" pr
 
 * **`void e_waitUntilS(double duration)`**: *Add to the event timeline*: wait until the timer reaches `duration` seconds.
 
-* **`void e_messageAdd(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level.
+* **`void e_messageAdd(std::string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level.
 
-* **`void e_messageAddImportant(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level.
+* **`void e_messageAddImportant(std::string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level.
 
-* **`void e_messageAddImportantSilent(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound.
+* **`void e_messageAddImportantSilent(std::string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound.
 
 * **`void e_clearMessages()`**: Remove all previously scheduled messages.
 
@@ -356,25 +355,19 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setManualBeatPulseControl(bool value)`**: Sets whether the beat  pulse effect is being controlled manually via Lua or automatically by the C++ engine to `value`.
 
-* **`unsigned long long l_getCurrentIncrements()`**: Gets the current amount of times the level has incremented. Very useful for keeping track of levels.
+* **`unsigned long l_getCurrentIncrements()`**: Gets the current amount of times the level has incremented. Very useful for keeping track of levels.
 
-* **`void l_setCurrentIncrements(unsigned long long value)`**: Sets the current amount of times the level has incremented to `value`. This function is utterly pointless to use unless you are tracking this variable.
+* **`void l_setCurrentIncrements(unsigned long value)`**: Sets the current amount of times the level has incremented to `value`. This function is utterly pointless to use unless you are tracking this variable.
 
 * **`void l_enableRndSideChanges(bool enabled)`**: Toggles random side changes to `enabled`, (not) allowing sides to change between ``SidesMin`` and ``SidesMax`` inclusively every level increment.
 
-* **`void l_overrideScore(string variable)`**: Overrides the default scoring method and determines score based off the value of `variable`. This allows for custom scoring in levels. *Avoid using strings, otherwise scores won't sort properly. NOTE: Your variable must be global for this to work.*
+* **`void l_addTracked(std::string variable, std::string name)`**: Add or set the variable `variable` to the list of tracked variables, with name `name`. Tracked variables are displayed in game, below the game timer. *NOTE: Your variable must be global for this to work.*
 
-* **`void l_addTracked(string variable, string name)`**: Add the variable `variable` to the list of tracked variables, with name `name`. Tracked variables are displayed in game, below the game timer. *NOTE: Your variable must be global for this to work.*
+* **`void l_removeTracked(std::string variable)`**: Remove the variable `variable` from the list of tracked variables
 
 * **`void l_clearTracked()`**: Clears all tracked variables.
 
-* **`void l_setRotation(float angle)`**: Set the background camera rotation to `angle` degrees.
-
-* **`float l_getRotation()`**: Return the background camera rotation, in degrees.
-
 * **`double l_getLevelTime()`**: Get the current game timer value, in seconds.
-
-* **`bool l_getOfficial()`**: Return `true` if "official mode" is enabled, `false` otherwise.
 
 * **`void l_resetTime()`**: Resets the lever time to zero, also resets increment time and pause time.
 
@@ -397,6 +390,14 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 * **`float l_getBeatPulseDelay()`**: Gets the current beat pulse delay value, which will vary between `0` and `l_getBeatPulseDelayMax()` unless manually overridden.
 
 * **`void l_setBeatPulseDelay(float value)`**: Sets the current beat pulse delay value to `value`.
+
+* **`void l_overrideScore(std::string variable)`**: Overrides the default scoring method and determines score based off the value of `variable`. This allows for custom scoring in levels. *Avoid using strings, otherwise scores won't sort properly. NOTE: Your variable must be global for this to work.*
+
+* **`void l_setRotation(float angle)`**: Set the background camera rotation to `angle` degrees.
+
+* **`float l_getRotation()`**: Return the background camera rotation, in degrees.
+
+* **`bool l_getOfficial()`**: Return `true` if "official mode" is enabled, `false` otherwise.
 
 
 ## Style Functions (s_)
@@ -495,8 +496,6 @@ Below are the style functions, which can be identified with the "s_" prefix. The
 
 * **`void s_setBGRotationOffset(float value)`**: Sets the rotation offset of the background panels to `value` degrees.
 
-* **`void s_setStyle(string styleId)`**: Set the currently active style to the style with id `styleId`. Styles can be defined as `.json` files in the `<pack>/Styles/` folder.
-
 * **`void s_setCapColorMain()`**: Set the color of the center polygon to match the main style color.
 
 * **`void s_setCapColorMainDarkened()`**: Set the color of the center polygon to match the main style color, darkened.
@@ -514,6 +513,8 @@ Below are the style functions, which can be identified with the "s_" prefix. The
 * **`tuple<int, int, int, int> s_getCapColorResult()`**: Return the current cap color result color computed by the level style.
 
 * **`tuple<int, int, int, int> s_getColor(int index)`**: Return the current color with index `index` computed by the level style.
+
+* **`void s_setStyle(std::string styleId)`**: Set the currently active style to the style with id `styleId`. Styles can be defined as `.json` files in the `<pack>/Styles/` folder.
 
 
 ## Wall Functions (w_)
@@ -580,12 +581,12 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 
 Below are the miscellaneous functions, which can have a variable prefix or no prefix at all. These are other functions that are listed that cannot qualify for one of the above eight categories and achieve some other purpose, with some functions not meant to be used by pack developers at all.
 
-* **`void steam_unlockAchievement(string achievementId)`**: Unlock the Steam achievement with id `achievementId`.
+* **`void steam_unlockAchievement(std::string achievementId)`**: Unlock the Steam achievement with id `achievementId`.
 
-* **`void m_messageAdd(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level. **This function is deprecated and will be removed in a future version. Please use e_messageAdd instead!**
+* **`void m_messageAdd(std::string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during the first run of the level. **This function is deprecated and will be removed in a future version. Please use e_messageAdd instead!**
 
-* **`void m_messageAddImportant(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level. **This function is deprecated and will be removed in a future version. Please use e_messageAddImportant instead!**
+* **`void m_messageAddImportant(std::string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will be printed during every run of the level. **This function is deprecated and will be removed in a future version. Please use e_messageAddImportant instead!**
 
-* **`void m_messageAddImportantSilent(string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound. **This function is deprecated and will be removed in a future version. Please use e_messageAddImportantSilent instead!**
+* **`void m_messageAddImportantSilent(std::string message, double duration)`**: *Add to the event timeline*: print a message with text `message` for `duration` seconds. The message will only be printed during every run of the level, and will not produce any sound. **This function is deprecated and will be removed in a future version. Please use e_messageAddImportantSilent instead!**
 
 * **`void m_clearMessages()`**: Remove all previously scheduled messages. **This function is deprecated and will be removed in a future version. Please use e_clearMessages instead!**
