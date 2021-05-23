@@ -1,38 +1,35 @@
 ## Building on Windows
+For Windows, you will be using the MSYS2 environment. Previously we have used nuwen.net's library, but those files are outdated and is not being maintained.
 
-1. Get [`nuwen.net`'s MinGW Distro](https://nuwen.net/mingw.html) and install it.
+1. Install the [MSYS2](https://www.msys2.org/) environment.
 
-2. Get [CMake](https://cmake.org/download/) and install it.
+2. Open MSYS2's `MSYS` shell.
 
-3. Run `open_distro_window.bat` from your MinGW installation to open a shell. (Alternatively, you can do this in [Git Bash](https://gitforwindows.org/) if you have all the necessary libraries)
+3. Check to ensure everything is up to date with `pacman -Syu`. You may have to do this multiple times.  
 
-    * If you are using the command prompt, make sure that you are running bash by typing in `bash.exe`
+	a. Get the essential developer packages if you don't already have them: `pacman -S --needed base-devel mingw-w64-x86_64-toolchain`
 
-4. Clone this repository with submodules:
+4. Get git and MinGW Cmake by typing `pacman -S git mingw-w64-x86_64-cmake`
 
-    ```bash
-    git clone --recurse-submodules --remote-submodules git://github.com/SuperV1234/SSVOpenHexagon.git
-    cd SSVOpenHexagon
-    ```
+	a. If you want to use Clang instead of GCC to compile, get the Clang libraries by typing `pacman -S mingw-w64-x86_64-llvm mingw-w64-x86_64-clang`
 
-    **Note:** Not all `git` versions can recognize `--remote-submodules`. If you are cloning this git simply just to compile, you can omit this and you'll be fine. Most IDEs and the MinGW library offered in step 1 should be able to recognize `--remote-submodules`
+5. Clone the git with the command `git clone --recurse-submodules --remote-submodules https://github.com/SuperV1234/SSVOpenHexagon.git`
 
-5. Execute the build script:
+6. Close the `MSYS` shell and open up the `MINGW64` variant of the shell.
 
-    ```bash
-    sh ./build.sh
-    ```
+6. Navigate to the `build` directory of the cloned repository
 
-    List of arguments:
-    - ```-r, --run```: Run the game after build completion.
-    - ```-d, --debug```: Runs and debugs the game after build completion.
-    - ```-g, --regenerate-cmake```: Regenerates CMake files in build folder to match current OS. This is automatic, but can be done manually if needed.
-    - ```-jN```: Executes the `make` command using N threads. Default is 4.
-    - ```--mingw-debug```: Sets `-DCMAKE_BUILD_TYPE=DEBUG` for the 'cmake' command."
-    - ```--mingw-release```: Sets `-DCMAKE_BUILD_TYPE=RELEASE` for the 'cmake' command."
-    - ```-h, --help```: Displays this help.
+7. Generate the makefiles under the MinGW generator: `cmake .. -G"MinGW Makefiles"`  
 
-6. (Optional) Download assets:
+	a. If you are compiling with Clang add `-DCMAKE_CXX_COMPILER="clang++"`
+
+8. Run `cmake --build .`  
+
+	a. If you get errors on LuaJIT (especially math functions), redo step 7 and try again.
+
+9. Run the `copyArtifacts.bash` script and supply a path to your `msys64` folder.
+
+10. (Optional) Download assets:
 
     ```bash
     ./wget-assets.sh ./_RELEASE/
@@ -110,24 +107,10 @@ In case the build script fails (or you are planning on modifying the source code
 1. Navigate to the ``build`` folder in your ``SSVOpenHexagon`` directory.
 2. Have CMake write the Makefiles by typing in the command ``cmake ..``
 
-    a. Windows users, add in the flag ``-G"MinGW Makefiles"``
 3. Run the Makefiles by executing ``make``.
 
     a. If you're confident that your computer can handle a workload, feel free to add the flag ``-jN``, with N being an integer of CPU threads you want to dedicate to compiling.
 
     b. Start here if you ever make changes to an existing C++ file. If you make or delete a new C++ file, start from step 2.
-### Windows Users
-4. Copy the compiled files to the ``_RELEASE`` folder with this series of bash commands. If you are using **cmd**, replace ``cp`` with ``copy`` and restructure the directories accordingly (or just use PowerShell).
-```
-cp ./_deps/sfml-build/lib/sfml-audio-2.dll ../_RELEASE
-cp ./_deps/sfml-build/lib/sfml-graphics-2.dll ../_RELEASE
-cp ./_deps/sfml-build/lib/sfml-network-2.dll ../_RELEASE
-cp ./_deps/sfml-build/lib/sfml-system-2.dll ../_RELEASE
-cp ./_deps/sfml-build/lib/sfml-window-2.dll ../_RELEASE
-cp ./_deps/sfml-src/extlibs/bin/x64/openal32.dll ../_RELEASE
-cp ./_deps/zlib-build/libzlib1.dll ../_RELEASE
-cp ./OHWorkshopUploader.exe ../_RELEASE
-cp ./SSVOpenHexagon.exe ../_RELEASE
-```
-### Linux Users
+
 4. Copy the compiled files with ``sudo make install``
