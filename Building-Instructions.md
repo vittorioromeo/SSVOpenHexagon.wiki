@@ -1,3 +1,7 @@
+Below are the given instructions for people who are looking to manually build the game, whether their OS is not supported yet by CI or they are planning on contributing to the project. 
+
+MacOS Building Instructions coming soon.
+
 ## Building on Windows
 For Windows, you will be using the MSYS2 environment. Previously we have used nuwen.net's library, but those files are outdated and is not being maintained.
 
