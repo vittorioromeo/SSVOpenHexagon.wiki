@@ -95,10 +95,10 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
     ```
 
     List of arguments:
-    - ```-r, --run```: Run the game after build completion.
+    - ```-r, --run```: Runs the game after build completion.
     - ```-d, --debug```: Runs and debugs the game after build completion.
     - ```-v, --valgrind```: Valgrinds the game after build completion.
-    - ```-g, --regenerate-cmake```: Regenerates CMake files in build folder to match current OS. This is automatic, but can be done manually if needed.
+    - ```-g, --regenerate-cmake```: Regenerates CMake files in build folder to match current OS. (This is automatic, but can be done manually if needed.)
     - ```-jN```: Executes the `make` command using N threads. Default is 4.
     - ```-h, --help```: Displays this help.
 
