@@ -2,6 +2,13 @@ Below are the given instructions for people who are looking to manually build th
 
 MacOS Building Instructions coming soon.
 
+## Table of Contents
+*   [Building on Windows](#building-on-windows)
+*   [Building on Linux](#building-on-linux)
+    *   [Arch User Repository](#arch-user-repository)
+    *   [Building it yourself](#building-it-yourself)
+*   [Backup build instructions](#backup-build-instructions)
+
 ## Building on Windows
 For Windows, you will be using the MSYS2 environment. Previously we have used nuwen.net's library, but those files are outdated and is not being maintained.
 
