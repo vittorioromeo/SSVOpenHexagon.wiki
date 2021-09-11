@@ -556,7 +556,7 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 
 * **`void cw_setVertexColor4(int cwHandle, int r0, int g0, int b0, int a0, int r1, int g1, int b1, int a1, int r2, int g2, int b2, int a2, int r3, int g3, int b3, int a3)`**: Given the custom wall represented by `cwHandle`, set the color of its vertex with index `0` to `{r0, g0, b0, a0}`, index `1` to `{r1, g1, b1, a1}`, index `2` to `{r2, g2, b2, a2}`, index `3` to `{r3, g3, b3, a3}`. More efficient than invoking `cw_setVertexColor` four times in a row.
 
-* **`void cw_setVertexColor4Same(int cwHandle, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertices with indiced `0`, `1`, `2`, and `3' to `{r, g, b, a}`. More efficient than invoking `cw_setVertexColor` four times in a row.
+* **`void cw_setVertexColor4Same(int cwHandle, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertices with indiced `0`, `1`, `2`, and `3` to `{r, g, b, a}`. More efficient than invoking `cw_setVertexColor` four times in a row.
 
 * **`void cw_setCollision(int cwHandle, bool collision)`**: Given the custom wall represented by `cwHandle`, set the collision of the custom wall to `collision`. If false, the player cannot die from this wall and can move through the wall. By default, all custom walls can collide with the player.
 
