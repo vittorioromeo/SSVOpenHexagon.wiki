@@ -291,21 +291,21 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setRadiusMin(float value)`**: Sets the minimum radius of the polygon to `value`. Use this to set the size of the polygon in the level, not ``BeatPulseMax``.
 
-* **`float l_getWallSkewLeft()`**: Gets the radial offset of the inner clockwise vertex in all walls.
+* **`float l_getWallSkewLeft()`**: Gets the radial offset of the outer clockwise vertex in all walls. Uses same units as wall thickness.
 
-* **`void l_setWallSkewLeft(float value)`**: Sets the radial offset of the inner clockwise vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallSkewLeft(float value)`**: Sets the radial offset of the outer clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex outwards, negative offsets move the point inwards. Uses same units as wall thickness. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
-* **`float l_getWallSkewRight()`**: Gets the radial offset of the inner anti-clockwise vertex in all walls.
+* **`float l_getWallSkewRight()`**: Gets the radial offset of the outer anti-clockwise vertex in all walls. Uses same units as wall thickness.
 
-* **`void l_setWallSkewRight(float value)`**: Sets the radial offset of the inner anti-clockwise vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallSkewRight(float value)`**: Sets the radial offset of the outer anti-clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex outwards, negative offsets move the point inwards. Uses same units as wall thickness. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
-* **`float l_getWallAngleLeft()`**: Gets the angular offset of the inner clockwise vertex in all walls.
+* **`float l_getWallAngleLeft()`**: Gets the angular offset of the outer clockwise vertex in all walls. Angle is in radians.
 
-* **`void l_setWallAngleLeft(float value)`**: Sets the angular offset of the inner clockwise vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallAngleLeft(float value)`**: Sets the angular offset of the outer clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex clockwise, negative offsets move the point anti-clockwise. Angle is in radians. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
-* **`float l_getWallAngleRight()`**: Gets the angular offset of the inner anti-clockwise vertex in all walls.
+* **`float l_getWallAngleRight()`**: Gets the angular offset of the outer anti-clockwise vertex in all walls. Angle is in radians.
 
-* **`void l_setWallAngleRight(float value)`**: Sets the angular offset of the inner anti-clockwise vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallAngleRight(float value)`**: Sets the angular offset of the outer anti-clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex clockwise, negative offsets move the point anti-clockwise. Angle is in radians. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
 * **`float l_getWallSpawnDistance()`**: Gets the distance at which standard walls spawn.
 
