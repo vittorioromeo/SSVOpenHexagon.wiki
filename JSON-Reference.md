@@ -191,7 +191,7 @@ These are the color attributes for the style. These tend to be the most focused 
 **`"text_color": <color object>` (Optional, but highly recommended)**: Overrides the text on the screen with the use of a color object. It is highly recommended to fill out this attribute, as it helps resolve visibility issues with a transparent `"main"` and also makes sure that your level is legible on the level selection menu.  
 **Default Value:** The color of `"main"`.
 
-**`"wall_color"`: <color object>` (Optional)**: Overrides the color of the walls with a custom color object. Useful to recolor walls without the need for custom walls.
+**`"wall_color": <color object>` (Optional)**: Overrides the color of the walls with a custom color object. Useful to recolor walls without the need for custom walls.
 
 **`"colors": <JSON array of color objects>`**: Supplies the colors for the background panels in sequential order. The pattern repeats once the end of the list is reached. If there are more colors than sides, the leftover colors are discarded. _This is a required attribute and must be provided!_
 
