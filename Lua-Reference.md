@@ -39,7 +39,7 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onPreDeath()`**: Similar to `onDeath`, but is also called if the player is invincible or if tutorial mode is enabled.
 
 <!-- START GENERATED DOCS HERE -->
-<!-- Generated from Open Hexagon v2.0.5 -->
+<!-- Generated from Open Hexagon v2.0.7 -->
 
 ## Utility Functions (u_)
 
@@ -73,7 +73,7 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`void u_execDependencyScript(std::string packDisambiguator, std::string packName, std::string packAuthor, std::string scriptFilename)`**: Execute the script provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`, located at `<dependeePack>/Scripts/scriptFilename`.
 
-* **`bool u_isKeyPressed(int keyCode)`**: Return `true` if the keyboard key with code `keyCode` is being pressed, `false` otherwise. The key code must match the definition of the SFML `sf::Keyboard::Key` enumeration.
+* **`bool u_isKeyPressed(int keyCode)`**: Return `true` if the keyboard key with code `keyCode` is being pressed, `false` otherwise. The key code must match the definition of the SFML `sf::Keyboard::Key` enumeration. **This function is deprecated and will be removed in a future version.
 
 * **`void u_haltTime(double duration)`**: Pause the game timer for `duration` seconds.
 
@@ -83,7 +83,7 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`void u_setPlayerAngle(float angle)`**: Set the current angle of the player to `angle`, in radians.
 
-* **`bool u_isMouseButtonPressed(int buttonCode)`**: Return `true` if the mouse button with code `buttonCode` is being pressed, `false` otherwise. The button code must match the definition of the SFML `sf::Mouse::Button` enumeration.
+* **`bool u_isMouseButtonPressed(int buttonCode)`**: Return `true` if the mouse button with code `buttonCode` is being pressed, `false` otherwise. The button code must match the definition of the SFML `sf::Mouse::Button` enumeration. **This function is deprecated and will be removed in a future version.
 
 * **`bool u_isFastSpinning()`**: Return `true` if the camera is currently "fast spinning", `false` otherwise.
 
@@ -291,21 +291,21 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_setRadiusMin(float value)`**: Sets the minimum radius of the polygon to `value`. Use this to set the size of the polygon in the level, not ``BeatPulseMax``.
 
-* **`float l_getWallSkewLeft()`**: Gets the radial offset of the outer clockwise vertex in all walls. Uses same units as wall thickness.
+* **`float l_getWallSkewLeft()`**: Gets the Y axis offset of the top left vertex in all walls.
 
-* **`void l_setWallSkewLeft(float value)`**: Sets the radial offset of the outer clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex outwards, negative offsets move the point inwards. Uses same units as wall thickness. Skew values are applied to newly created walls but are not updated in already existing walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallSkewLeft(float value)`**: Sets the Y axis offset of the top left vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
-* **`float l_getWallSkewRight()`**: Gets the radial offset of the outer anti-clockwise vertex in all walls. Uses same units as wall thickness.
+* **`float l_getWallSkewRight()`**: Gets the Y axis offset of the top right vertex in all walls.
 
-* **`void l_setWallSkewRight(float value)`**: Sets the radial offset of the outer anti-clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex outwards, negative offsets move the point inwards. Uses same units as wall thickness. Skew values are applied to newly created walls but are not updated in already existing walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallSkewRight(float value)`**: Sets the Y axis offset of the top right vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
-* **`float l_getWallAngleLeft()`**: Gets the angular offset of the outer clockwise vertex in all walls. Angle is in radians.
+* **`float l_getWallAngleLeft()`**: Gets the X axis offset of the top left vertex in all walls.
 
-* **`void l_setWallAngleLeft(float value)`**: Sets the angular offset of the outer clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex clockwise, negative offsets move the point anti-clockwise. Angle is in radians. Angle values are applied to newly created walls but are not updated in already existing walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallAngleLeft(float value)`**: Sets the X axis offset of the top left vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
-* **`float l_getWallAngleRight()`**: Gets the angular offset of the outer anti-clockwise vertex in all walls. Angle is in radians.
+* **`float l_getWallAngleRight()`**: Gets the X axis offset of the top right vertex in all walls.
 
-* **`void l_setWallAngleRight(float value)`**: Sets the angular offset of the outer anti-clockwise vertex to `value` in all newly generated walls. Positive offsets move the vertex clockwise, negative offsets move the point anti-clockwise. Angle is in radians. Angle values are applied to newly created walls but are not updated in already existing walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
+* **`void l_setWallAngleRight(float value)`**: Sets the X axis offset of the top right vertex to `value` in all newly generated walls. If you would like to have more individual control of the wall vertices, please use the custom walls system under the prefix ``cw_``.
 
 * **`float l_getWallSpawnDistance()`**: Gets the distance at which standard walls spawn.
 
@@ -556,7 +556,7 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 
 * **`void cw_setVertexColor4(int cwHandle, int r0, int g0, int b0, int a0, int r1, int g1, int b1, int a1, int r2, int g2, int b2, int a2, int r3, int g3, int b3, int a3)`**: Given the custom wall represented by `cwHandle`, set the color of its vertex with index `0` to `{r0, g0, b0, a0}`, index `1` to `{r1, g1, b1, a1}`, index `2` to `{r2, g2, b2, a2}`, index `3` to `{r3, g3, b3, a3}`. More efficient than invoking `cw_setVertexColor` four times in a row.
 
-* **`void cw_setVertexColor4Same(int cwHandle, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertices with indiced `0`, `1`, `2`, and `3` to `{r, g, b, a}`. More efficient than invoking `cw_setVertexColor` four times in a row.
+* **`void cw_setVertexColor4Same(int cwHandle, int r, int g, int b, int a)`**: Given the custom wall represented by `cwHandle`, set the color of its vertices with indiced `0`, `1`, `2`, and `3' to `{r, g, b, a}`. More efficient than invoking `cw_setVertexColor` four times in a row.
 
 * **`void cw_setCollision(int cwHandle, bool collision)`**: Given the custom wall represented by `cwHandle`, set the collision of the custom wall to `collision`. If false, the player cannot die from this wall and can move through the wall. By default, all custom walls can collide with the player.
 
@@ -580,6 +580,22 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 ## Miscellaneous Functions
 
 Below are the miscellaneous functions, which can have a variable prefix or no prefix at all. These are other functions that are listed that cannot qualify for one of the above eight categories and achieve some other purpose, with some functions not meant to be used by pack developers at all.
+
+* **`int ct_create()`**: Create a new custom timeline and return a integer handle to it.
+
+* **`void ct_eval(int handle, std::string code)`**: *Add to the custom timeline with handle `handle`*: evaluate the Lua code specified in `code`.
+
+* **`void ct_kill(int handle)`**: *Add to the custom timeline with handle `handle`*: kill the player.
+
+* **`void ct_stopTime(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: pause the game timer for `duration` frames (under the assumption of a 60 FPS frame rate).
+
+* **`void ct_stopTimeS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: pause the game timer for `duration` seconds.
+
+* **`void ct_wait(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait for `duration` frames (under the assumption of a 60 FPS frame rate).
+
+* **`void ct_waitS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait for `duration` seconds.
+
+* **`void ct_waitUntilS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait until the timer reaches `duration` seconds.
 
 * **`void steam_unlockAchievement(std::string achievementId)`**: Unlock the Steam achievement with id `achievementId`.
 
