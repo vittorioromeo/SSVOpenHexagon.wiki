@@ -39,7 +39,7 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onPreDeath()`**: Similar to `onDeath`, but is also called if the player is invincible or if tutorial mode is enabled.
 
 <!-- START GENERATED DOCS HERE -->
-<!-- Generated from Open Hexagon v2.0.7 -->
+<!-- Generated from Open Hexagon v2.1.0 -->
 
 ## Utility Functions (u_)
 
@@ -51,7 +51,7 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`float u_rndInt(int lower, int upper)`**: Return a random integer number in the [`lower`; `upper`] range.
 
-* **`float u_rndSwitch(int mode, int lower, int upper)`**: Internal replacement for `math.random`. Calls `u_rndReal()` with `mode == 0`, `u_rndUpper(upper)` with `mode == 1`, and `u_rndInt(lower, upper)` with `mode == 2`.
+* **`float u_rndSwitch(int mode, int lower, int upper)`**: Internal replacement for `math.random`. Calls `u_rndReal()` with `mode == 0`, `u_rndIntUpper(upper)` with `mode == 1`, and `u_rndInt(lower, upper)` with `mode == 2`.
 
 * **`unsigned long long u_getAttemptRandomSeed()`**: Obtain the current random seed, automatically generated at the beginning of the level. `math.randomseed` is automatically initialized with the result of this function at the beginning of a level.
 
@@ -66,6 +66,8 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 * **`std::string u_getVersionString()`**: Returns the string representing the current version of the game
 
 * **`void u_setFlashEffect(float value)`**: Flash the screen with `value` intensity (from 0 to 255).
+
+* **`void u_setFlashColor(int r, int g, int b)`**: Set the color of the flash effect to `{r, g, b}`.
 
 * **`void u_log(std::string message)`**: Print out `message` to the console.
 
@@ -577,9 +579,9 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 * **`void cw_clear()`**: Remove all existing custom walls.
 
 
-## Miscellaneous Functions
+## Custom Timeline Functions (ct_)
 
-Below are the miscellaneous functions, which can have a variable prefix or no prefix at all. These are other functions that are listed that cannot qualify for one of the above eight categories and achieve some other purpose, with some functions not meant to be used by pack developers at all.
+Below are the custom timeline functions, which can be identified with the "ct_" prefix. These are 2.0 exclusive functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to create and manage independent timelines. 
 
 * **`int ct_create()`**: Create a new custom timeline and return a integer handle to it.
 
@@ -596,6 +598,11 @@ Below are the miscellaneous functions, which can have a variable prefix or no pr
 * **`void ct_waitS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait for `duration` seconds.
 
 * **`void ct_waitUntilS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait until the timer reaches `duration` seconds.
+
+
+## Miscellaneous Functions
+
+Below are the miscellaneous functions, which can have a variable prefix or no prefix at all. These are other functions that are listed that cannot qualify for one of the above eight categories and achieve some other purpose, with some functions not meant to be used by pack developers at all.
 
 * **`void steam_unlockAchievement(std::string achievementId)`**: Unlock the Steam achievement with id `achievementId`.
 
