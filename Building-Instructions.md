@@ -7,7 +7,6 @@ MacOS Building Instructions coming soon.
 *   [Building on Linux](#building-on-linux)
     *   [Arch User Repository](#arch-user-repository)
     *   [Building it yourself](#building-it-yourself)
-*   [Backup build instructions](#backup-build-instructions)
 
 ## Building on Windows
 For Windows, you will be using the MSYS2 environment. Previously we have used nuwen.net's library, but those files are outdated and is not being maintained.
@@ -58,7 +57,7 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
 
 ### Building it yourself
 
-(Tested on Linux Mint 20, Manjaro 20.0.3 and Ubuntu 20.04 LTS)
+(Tested on Linux Mint 20, Manjaro 21.1.6 and Ubuntu 20.04 LTS)
 
 0. Install dependencies
 
@@ -88,40 +87,24 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
     cd SSVOpenHexagon
     ```
 
-2. Execute the build script:
+2. Navigate to the `buildlx` folder (Not the `build` folder)
 
-    ```bash
-    ./build.sh
-    ```
+3. Generate the Makefiles through CMake by typing ``cmake ..``
 
-    List of arguments:
-    - ```-r, --run```: Runs the game after build completion.
-    - ```-d, --debug```: Runs and debugs the game after build completion.
-    - ```-v, --valgrind```: Valgrinds the game after build completion.
-    - ```-g, --regenerate-cmake```: Regenerates CMake files in build folder to match current OS. (This is automatic, but can be done manually if needed.)
-    - ```-jN```: Executes the `make` command using N threads. Default is 4.
-    - ```-h, --help```: Displays this help.
+4. Run the Makefiles by executing ``make``.
 
+    a. If you're confident that your computer can handle a workload, feel free to add the flag ``-jN``, with N being an integer of CPU threads you want to dedicate to compiling.
 
-3. (Optional) Download assets:
+    b. Start here if you ever make changes to an existing C++ file. If you make or delete a new C++ file, start from step 2.
+
+5. If you plan on only playing the compiled version of the game, simply copy over the `SSVOpenHexagon` application to `_RELEASE` and run it with `./SSVOpenHexagon`. It should be able to link to all of the needed libraries.
+
+    a. If nothing's linking properly, try running `sudo make install`.
+
+6. (Optional) Download assets:
 
     ```bash
     ./wget-assets.sh ./_RELEASE/
     ```
 
     *(or clone [SSVOpenHexagonAssets](https://github.com/SuperV1234/SSVOpenHexagonAssets))*
-
-## Backup build instructions 
-
-In case the build script fails (or you are planning on modifying the source code), here are some backup instructions you can follow to accomplish the same results.
-
-1. Navigate to the ``build`` folder in your ``SSVOpenHexagon`` directory.
-2. Have CMake write the Makefiles by typing in the command ``cmake ..``
-
-3. Run the Makefiles by executing ``make``.
-
-    a. If you're confident that your computer can handle a workload, feel free to add the flag ``-jN``, with N being an integer of CPU threads you want to dedicate to compiling.
-
-    b. Start here if you ever make changes to an existing C++ file. If you make or delete a new C++ file, start from step 2.
-
-4. Copy the compiled files with ``sudo make install``
