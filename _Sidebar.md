@@ -1,4 +1,4 @@
-![](https://github.com/SuperV1234/SSVOpenHexagon/raw/master/art/librarylogo.png)
+![](https://github.com/SuperV1234/SSVOpenHexagon/raw/master/art/steamart_new/maincapsule.png)
 * [Home](Home)
   * [Setup](Home#setup)
     * [Building Instructions](Building-Instructions)
