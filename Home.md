@@ -1,6 +1,6 @@
 <a href="https://openhexagon.org" target="_blank">
     <p align="center">
-        <img src="https://vittorioromeo.info/Misc/Linked/githubohlogo.png">
+        <img src="https://vittorioromeo.info/Misc/Linked/githubohlogo2.png">
     </p>
 </a>
 
