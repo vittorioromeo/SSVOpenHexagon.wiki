@@ -39,7 +39,7 @@ For Windows, you will be using the MSYS2 environment. Previously we have used nu
 
 9. Run the `copyArtifacts.bash` script and supply a path to your `msys64` folder.
 
-10. Copy assets from the [Steam version of the game](https://store.steampowered.com/app/1358090/Open_Hexagon/) into your build folder. E.g. `cp -r "~/.steam/steamapps/common/Open Hexagon/Assets" "./build/"`
+10. *(optional)* If you want music, copy assets from the [Steam version of the game](https://store.steampowered.com/app/1358090/Open_Hexagon/) into your build folder. E.g. `cp -r "~/.steam/steamapps/common/Open Hexagon/Packs" "./build/"`
 
 ## Building on Linux
 
@@ -93,4 +93,4 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
 
     a. If nothing's linking properly, try running `sudo make install`.
 
-6. Copy assets from the [Steam version of the game](https://store.steampowered.com/app/1358090/Open_Hexagon/) into your build folder. E.g. `cp -r "~/.steam/steamapps/common/Open Hexagon/Assets" "./build/"`
+6. *(optional)* If you want music, copy assets from the [Steam version of the game](https://store.steampowered.com/app/1358090/Open_Hexagon/) into your build folder. E.g. `cp -r "~/.steam/steamapps/common/Open Hexagon/Packs" "./build/"`
