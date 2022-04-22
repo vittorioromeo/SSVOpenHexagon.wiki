@@ -75,7 +75,7 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
 1. Clone this repository with submodules:
 
     ```bash
-    git clone --recurse-submodules git://github.com/SuperV1234/SSVOpenHexagon.git
+    git clone --recurse-submodules https://github.com/SuperV1234/SSVOpenHexagon.git
     cd SSVOpenHexagon
     ```
 
