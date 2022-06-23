@@ -40,7 +40,7 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onPreDeath()`**: Similar to `onDeath`, but is also called if the player is invincible or if tutorial mode is enabled.
 
 <!-- START GENERATED DOCS HERE -->
-<!-- Generated from Open Hexagon v2.1.0 -->
+<!-- Generated from Open Hexagon v2.1.4 -->
 
 ## Utility Functions (u_)
 
@@ -66,15 +66,19 @@ Below are the utility functions, which can be identified with the "u_" prefix. T
 
 * **`std::string u_getVersionString()`**: Returns the string representing the current version of the game
 
+* **`void u_execScript(std::string scriptFilename)`**: Execute the script located at `<pack>/Scripts/scriptFilename`.
+
+* **`void u_execDependencyScript(std::string packDisambiguator, std::string packName, std::string packAuthor, std::string scriptFilename)`**: Execute the script provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`, located at `<dependeePack>/Scripts/scriptFilename`.
+
+* **`unsigned int u_getWidth()`**: Return the width of the game window in pixels.
+
+* **`unsigned int u_getHeight()`**: Return the height of the game window in pixels.
+
 * **`void u_setFlashEffect(float value)`**: Flash the screen with `value` intensity (from 0 to 255).
 
 * **`void u_setFlashColor(int r, int g, int b)`**: Set the color of the flash effect to `{r, g, b}`.
 
 * **`void u_log(std::string message)`**: Print out `message` to the console.
-
-* **`void u_execScript(std::string scriptFilename)`**: Execute the script located at `<pack>/Scripts/scriptFilename`.
-
-* **`void u_execDependencyScript(std::string packDisambiguator, std::string packName, std::string packAuthor, std::string scriptFilename)`**: Execute the script provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`, located at `<dependeePack>/Scripts/scriptFilename`.
 
 * **`bool u_isKeyPressed(int keyCode)`**: Return `true` if the keyboard key with code `keyCode` is being pressed, `false` otherwise. The key code must match the definition of the SFML `sf::Keyboard::Key` enumeration. **This function is deprecated and will be removed in a future version.
 
@@ -318,6 +322,10 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 
 * **`void l_set3dRequired(bool value)`**: Sets whether 3D must be enabled to `value` to have a valid score. Only set this to ``true`` if your level relies on 3D effects to work as intended.
 
+* **`bool l_getShadersRequired()`**: Gets whether shaders must be enabled in order to have a valid score in this level. By default, this value is ``false``.
+
+* **`void l_setShadersRequired(bool value)`**: Sets whether shaders must be enabled to `value` to have a valid score. Only set this to ``true`` if your level relies on shader effects to work as intended.
+
 * **`float l_getCameraShake()`**: Gets the intensity of the camera shaking in a level.
 
 * **`void l_setCameraShake(float value)`**: Sets the intensity of the camera shaking in a level to `value`. This remains permanent until you either set this to 0 or the player dies.
@@ -393,6 +401,10 @@ Below are the level functions, which can be identified with the "l_" prefix. The
 * **`float l_getBeatPulseDelay()`**: Gets the current beat pulse delay value, which will vary between `0` and `l_getBeatPulseDelayMax()` unless manually overridden.
 
 * **`void l_setBeatPulseDelay(float value)`**: Sets the current beat pulse delay value to `value`.
+
+* **`bool l_getShowPlayerTrail()`**: Gets whether the current level allows player trails to be shown.
+
+* **`void l_setShowPlayerTrail(bool value)`**: Sets whether the current level allows player trails to be shown to `value`.
 
 * **`void l_overrideScore(std::string variable)`**: Overrides the default scoring method and determines score based off the value of `variable`. This allows for custom scoring in levels. *Avoid using strings, otherwise scores won't sort properly. NOTE: Your variable must be global for this to work.*
 
@@ -537,7 +549,7 @@ Below are the basic wall functions, which can be identified with the "w_" prefix
 
 ## Custom Wall Functions (cw_)
 
-Below are the custom wall functions, which can be identified with the "cw_" prefix. These are 2.0 exclusive functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to customize individual walls and their properties and make the most out of them. 
+Below are the custom wall functions, which can be identified with the "cw_" prefix. These are functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to customize individual walls and their properties and make the most out of them.
 
 * **`int cw_create()`**: Create a new custom wall and return a integer handle to it.
 
@@ -582,7 +594,7 @@ Below are the custom wall functions, which can be identified with the "cw_" pref
 
 ## Custom Timeline Functions (ct_)
 
-Below are the custom timeline functions, which can be identified with the "ct_" prefix. These are 2.0 exclusive functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to create and manage independent timelines. 
+Below are the custom timeline functions, which can be identified with the "ct_" prefix. These are functions with foundations of [Object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) to allow pack developers to create and manage independent timelines.
 
 * **`int ct_create()`**: Create a new custom timeline and return a integer handle to it.
 
@@ -599,6 +611,37 @@ Below are the custom timeline functions, which can be identified with the "ct_" 
 * **`void ct_waitS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait for `duration` seconds.
 
 * **`void ct_waitUntilS(int handle, double duration)`**: *Add to the custom timeline with handle `handle`*: wait until the timer reaches `duration` seconds.
+
+
+## Shader Functions (shdr_)
+
+Below are the shader functions, which can be identified with the "shdr_" prefix. These are functions that enable graphical manipulation of the rendered game scene via GLSL shaders.
+
+* **`unsigned long long shdr_getShaderId(std::string shaderFilename)`**: Retrieve the id of the shader with name `shaderFilename` from the current pack. The shader will be searched for in the `Shaders/` subfolder. The extension of the shader should be included in `shaderFilename` and it will determine its type (i.e. `.frag`, `.vert`, and `.geom`).
+
+* **`unsigned long long shdr_getDependencyShaderId(std::string packDisambiguator, std::string packName, std::string packAuthor, std::string shaderFilename)`**: Retrieve the id of the shader with name `shaderFilename` provided by the dependee pack with disambiguator `packDisambiguator`, name `packName`, author `packAuthor`. The shader will be searched for in the `Shaders/` subfolder of the dependee. The extension of the shader should be included in `packDisambiguator` and it will determine its type (i.e. `.frag`, `.vert`, and `.geom`).
+
+* **`void shdr_setUniformF(unsigned long long shaderId, std::string name, float a)`**: Set the float uniform with name `name` of the shader with id `shaderId` to `a`.
+
+* **`void shdr_setUniformFVec2(unsigned long long shaderId, std::string name, float a, float b)`**: Set the float vector2 uniform with name `name` of the shader with id `shaderId` to `{a, b}`.
+
+* **`void shdr_setUniformFVec3(unsigned long long shaderId, std::string name, float a, float b, float c)`**: Set the float vector3 uniform with name `name` of the shader with id `shaderId` to `{a, b, c}`.
+
+* **`void shdr_setUniformFVec4(unsigned long long shaderId, std::string name, float a, float b, float c, float d)`**: Set the float vector4 uniform with name `name` of the shader with id `shaderId` to `{a, b, c, d}`.
+
+* **`void shdr_setUniformI(unsigned long long shaderId, std::string name, int a)`**: Set the integer uniform with name `name` of the shader with id `shaderId` to `a`.
+
+* **`void shdr_setUniformIVec2(unsigned long long shaderId, std::string name, int a, int b)`**: Set the integer vector2 uniform with name `name` of the shader with id `shaderId` to `{a, b}`.
+
+* **`void shdr_setUniformIVec3(unsigned long long shaderId, std::string name, int a, int b, int c)`**: Set the integer vector3 uniform with name `name` of the shader with id `shaderId` to `{a, b, c}`.
+
+* **`void shdr_setUniformIVec4(unsigned long long shaderId, std::string name, int a, int b, int c, int d)`**: Set the integer vector4 uniform with name `name` of the shader with id `shaderId` to `{a, b, c, d}`.
+
+* **`void shdr_resetAllActiveFragmentShaders()`**: Reset all active fragment shaders in all render stages.
+
+* **`void shdr_resetActiveFragmentShader(unsigned long long renderStage)`**: Reset the currently active fragment shader for the render stage `renderStage`.
+
+* **`void shdr_setActiveFragmentShader(unsigned long long renderStage, unsigned long long shaderId)`**: Set the currently active fragment shader for the render stage `renderStage` to the shader with id `shaderId`.
 
 
 ## Miscellaneous Functions
