@@ -13,6 +13,7 @@ Below is the full reference for all of the Lua functions that you can use in the
 *   [Wall Functions (w_)](#wall-functions-w_)
 *   [Custom Wall Functions (cw_)](#custom-wall-functions-cw_)
 *   [Custom Timeline Functions (ct_)](#custom-timeline-functions-ct_)
+*   [Shader Functions (shdr_)](#shader-functions-shdr_)
 *   [Miscellaneous Functions](#miscellaneous-functions)
 
 ## Core Functions
