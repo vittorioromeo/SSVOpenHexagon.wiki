@@ -28,7 +28,7 @@ Below are the Core Functions, which are the base functions that help the game as
 
 * **`void onIncrement()` (Required)**: A core function that is called every time the level increments. It doesn't run the moment the increment is called, as it has to wait for all of the walls to be cleared before this function can run. Use this to implement any custom incrementation logic.
 
-* **`void onUnload()` (Required)**: A core function that is called every time when the player exits the level or restarts the level. This is hardly ever used in pack developing, but some uses for it can be to help run certain events only on first playthrough of the level.
+* **`void onUnload()`**: A core function that is called every time when the player exits the level or restarts the level. This is hardly ever used in pack developing, but some uses for it can be to help run certain events only on first playthrough of the level.
 
 * **`void onUpdate(float mFrameTime)` (Required)**: A core function that is called continuously throughout the level, with the argument `mFrameTime` being a float representing the time elapsed for a single frame. This function is called 4 times every frame (assuming 60 FPS) or exactly 240 times per second regardless of the actual FPS. This function can be very useful to solve logic that would otherwise be impossible to do with other core functions, but be careful to not put too much code into this function. Putting too much code in this function (or putting faulty code) can be a contributing factor to causing lag, so be sure to use this function wisely.
 
@@ -39,6 +39,8 @@ Below are the Core Functions, which are the base functions that help the game as
 * **`void onDeath()`**: A core function that is called when the player dies. This function does not count invincibility deaths, and they must be actual deaths for this function to be called.
 
 * **`void onPreDeath()`**: Similar to `onDeath`, but is also called if the player is invincible or if tutorial mode is enabled.
+
+* **`void onPreUnload()`**: A core function that is called right before the Lua environment is reset (before `onUnload`). In special cases, this can be useful to influence the next attempt based on data from the last attempt. Note that level using this functions will not be compatible with the replay system, so its use is generally discouraged.
 
 <!-- START GENERATED DOCS HERE -->
 <!-- Generated from Open Hexagon v2.1.4 -->
