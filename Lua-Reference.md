@@ -42,6 +42,8 @@ Below are the Core Functions, which are the base functions that help the game as
 
 * **`void onPreUnload()`**: A core function that is called right before the Lua environment is reset (before `onUnload`). In special cases, this can be useful to influence the next attempt based on data from the last attempt. Note that level using this functions will not be compatible with the replay system, so its use is generally discouraged.
 
+* **`void onRenderStage(int mRenderStage, float mFrameTime)`**: Called for each render stage as part of the game's rendering routine. This function could be useful for shader manipulation, or to perform actions that do not affect gameplay but might affect graphics. Refer to the `RenderStage` enumeration in `utils.lua` for the values of `mRenderStage`.
+
 <!-- START GENERATED DOCS HERE -->
 <!-- Generated from Open Hexagon v2.1.4 -->
 
