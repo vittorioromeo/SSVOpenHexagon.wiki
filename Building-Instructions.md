@@ -23,7 +23,7 @@ For Windows, you will be using the MSYS2 environment. Previously we have used nu
 
 	a. If you want to use Clang instead of GCC to compile, get the Clang libraries by typing `pacman -S mingw-w64-x86_64-llvm mingw-w64-x86_64-clang`
 
-5. Clone the git with the command `git clone --recurse-submodules https://github.com/SuperV1234/SSVOpenHexagon.git`
+5. Clone the git with the command `git clone --recurse-submodules https://github.com/vittorioromeo/SSVOpenHexagon.git`
 
 6. Close the `MSYS` shell and open up the `MINGW64` variant of the shell.
 
@@ -75,7 +75,7 @@ Users of Arch-based distros may use the unofficial AUR package [open-hexagon-git
 1. Clone this repository with submodules:
 
     ```bash
-    git clone --recurse-submodules https://github.com/SuperV1234/SSVOpenHexagon.git
+    git clone --recurse-submodules https://github.com/vittorioromeo/SSVOpenHexagon.git
     cd SSVOpenHexagon
     ```
 
