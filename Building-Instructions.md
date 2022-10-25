@@ -37,7 +37,7 @@ For Windows, you will be using the MSYS2 environment. Previously we have used nu
 
 	a. If you get errors on LuaJIT (especially math functions), redo step 7 and try again.
 
-9. Run the `copyArtifacts.bash` script and supply a path to your `msys64` folder.
+9. Run the `copyArtifacts.bash` script and supply a path to your `msys64` folder (May be as simple as entering `/`).
 
 10. *(optional)* If you want music, copy assets from the [Steam version of the game](https://store.steampowered.com/app/1358090/Open_Hexagon/) into your build folder. E.g. `cp -r "~/.steam/steamapps/common/Open Hexagon/Packs" "./build/"`
 
