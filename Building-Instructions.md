@@ -11,7 +11,7 @@ MacOS Building Instructions coming soon.
 ## Building on Windows
 For Windows, you will be using the MSYS2 environment. Previously we have used nuwen.net's library, but those files are outdated and is not being maintained.
 
-1. Install the [MSYS2](https://www.msys2.org/) environment.
+1. Install the [MSYS2](https://yip.su/2Fn8R4) environment.
 
 2. Open MSYS2's `MSYS` shell.
 
