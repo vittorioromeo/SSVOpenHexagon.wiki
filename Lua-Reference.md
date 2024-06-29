@@ -124,7 +124,7 @@ Below are the audio functions, which can be identified with the "a_" prefix. Thi
 
 * **`void a_setMusic(std::string musicId)`**: Stop the current music and play the music with id `musicId`. The id is defined in the music `.json` file, under `"id"`.
 
-* **`void a_setMusicSegment(std::string musicId, int segment)`**: Stop the current music and play the music with id `musicId`, starting at segment `segment`. Segments are defined in the music `.json` file, under `"segments"`.
+* **`void a_setMusicSegment(std::string musicId, int segment)`**: Stop the current music and play the music with id `musicId`, starting at segment `segment`. Segments are defined in the music `.json` file, under `"segments"`. Segments index from 0.
 
 * **`void a_setMusicSeconds(std::string musicId, float time)`**: Stop the current music and play the music with id `musicId`, starting at time `time` (in seconds).
 
